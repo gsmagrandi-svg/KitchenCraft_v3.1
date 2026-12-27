@@ -35,6 +35,13 @@ jobs:
             rm -rf /tmp/kc_build
             mkdir -p /tmp/kc_build
             npm --prefix /tmp/kc_build init -y >/dev/null 2>&1
+            node -e '
+              const fs = require("fs");
+              const p = "/tmp/kc_build/package.json";
+              const pkg = JSON.parse(fs.readFileSync(p, "utf8"));
+              pkg.name = "kitchencraft-build";
+              fs.writeFileSync(p, JSON.stringify(pkg, null, 2));
+            '
             npm --prefix /tmp/kc_build install --no-audit --no-fund \
               react@19.0.1 react-dom@19.0.1 lucide-react@0.546.0 \
               esbuild@0.25.0 tailwindcss@4.1.4 @tailwindcss/cli@4.1.4
