@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build-and-deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -24,13 +24,33 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build static PWA into dist
+        shell: bash
+        run: |
+          rm -rf dist
+          mkdir -p dist
+          cp -r app/pwa/* dist/
+          npx --yes esbuild app/pwa/js/App.tsx \
+            --bundle \
+            --format=esm \
+            --outfile=dist/App.js \
+            --loader:.tsx=tsx \
+            --loader:.ts=ts \
+            --loader:.css=css
+          sed -i 's|src="./js/App.tsx"|src="./App.js"|g' dist/index.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "app/pwa"
+          path: "dist"
 
       - name: Deploy to GitHub Pages
         id: deployment
