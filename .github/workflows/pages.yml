@@ -31,8 +31,7 @@ jobs:
           if [ -f package-lock.json ]; then
             npm ci
           else
-            mkdir -p .pages-build
-            cd .pages-build
+            mkdir -p /tmp/kc_build && cd /tmp/kc_build
             npm init -y > /dev/null
             npm install --no-audit --no-fund \
               react@19.0.1 react-dom@19.0.1 lucide-react@0.546.0 \
@@ -52,14 +51,14 @@ jobs:
             ESBUILD="npx --no-install esbuild"
             NODE_PATH_DIR="$PWD/node_modules"
           else
-            ESBUILD="./.pages-build/node_modules/.bin/esbuild"
+            ESBUILD="/tmp/kc_build/node_modules/.bin/esbuild"
             NODE_PATH_DIR="$PWD/.pages-build/node_modules"
           fi
 
           if [ -x "./node_modules/.bin/tailwindcss" ]; then
             TW="./node_modules/.bin/tailwindcss"
-          elif [ -x "./.pages-build/node_modules/.bin/tailwindcss" ]; then
-            TW="./.pages-build/node_modules/.bin/tailwindcss"
+          elif [ -x "/tmp/kc_build/node_modules/.bin/tailwindcss" ]; then
+            TW="/tmp/kc_build/node_modules/.bin/tailwindcss"
           else
             TW=""
           fi
