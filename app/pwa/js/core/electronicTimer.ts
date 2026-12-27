@@ -246,7 +246,7 @@ export function stopElectronicTimer(): void {
   };
   persistState();
   notify();
-  void playSound('timerReset');
+  void playSound('timerStop');
 }
 
 export function resetElectronicTimer(): void {

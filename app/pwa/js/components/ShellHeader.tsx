@@ -6,7 +6,7 @@ import {
   ChefHat,
   Heart,
   Home,
-  Mic,
+  Hand,
   Refrigerator,
   Settings,
   ShoppingCart,
@@ -18,6 +18,7 @@ import { LOCKED_CURRENCIES } from '../core/currencies';
 import { formatNumber, TRANSLATIONS } from '../core/i18n';
 import { NAV_TOOLTIPS } from '../core/navTooltips';
 import { TAB_A_I18N } from '../core/tabAI18n';
+import { HANDS_LABEL } from './HandsFreePage';
 
 export const TAB_ORDER: readonly TabId[] = ['A', 'B', 'C', 'D', 'E', 'F'];
 
@@ -146,6 +147,21 @@ export function ShellHeader({
             })}
           </nav>
 
+          <button
+            type="button"
+            onClick={() => onNavigate('HF')}
+            aria-current={activeRoute === 'HF' ? 'page' : undefined}
+            className={`kc-focus-ring mt-1.5 flex min-h-[44px] w-full items-center gap-3 rounded-2xl px-3 py-2 text-start text-sm font-semibold ${
+              activeRoute === 'HF' ? 'kc-btn-b2' : 'hover:opacity-85'
+            }`}
+            style={{ color: activeRoute === 'HF' ? 'var(--kc-text)' : 'var(--kc-text-muted)' }}
+          >
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center">
+              <Hand className="h-[18px] w-[18px]" />
+            </span>
+            <span className="truncate">{HANDS_LABEL[lang]}</span>
+          </button>
+
           {/* Direct P.2 bridge link inside sidebar */}
           <div className="mt-5 border-t pt-4" style={{ borderColor: 'var(--kc-border-strong)' }}>
             <button
@@ -262,13 +278,12 @@ export function ShellHeader({
               onClick={onOpenHandsFree}
               title={a11y.handsFree}
               aria-label={a11y.handsFree}
-              aria-haspopup="dialog"
-              aria-expanded={handsFreeOpen}
+              aria-current={activeRoute === 'HF' ? 'page' : undefined}
               className={`${
                 handsFreeOpen ? 'kc-btn-b2-primary' : 'kc-btn-b2'
               } kc-focus-ring relative h-8 w-8 shrink-0 p-0 sm:h-9 sm:w-9`}
             >
-              <Mic
+              <Hand
                 className="h-4 w-4 animate-pulse"
                 strokeWidth={2.2}
                 style={{ color: handsFreeOpen ? 'var(--kc-accent-ink)' : 'var(--kc-accent)' }}

@@ -10,7 +10,8 @@ const SOUND_FILENAMES: Record<SoundKey, string> = {
   oven: 'oven.mp3',
   done: 'done.mp3',
   timerStart: 'Minuterie.mp3',
-  timerReset: 'Reset.mp3',
+  timerStop: 'Stop_chrono.mp3',
+  timerReset: 'Reinitialiser_Miniteur.mp3',
   timerDone: 'Minuterie_finale.mp3',
 };
 
@@ -35,6 +36,7 @@ export const SOUND_FILES: Record<SoundKey, string> = {
   oven: `./assets/sounds/${SOUND_FILENAMES.oven}`,
   done: `./assets/sounds/${SOUND_FILENAMES.done}`,
   timerStart: `./assets/sounds/${SOUND_FILENAMES.timerStart}`,
+  timerStop: `./assets/sounds/${SOUND_FILENAMES.timerStop}`,
   timerReset: `./assets/sounds/${SOUND_FILENAMES.timerReset}`,
   timerDone: `./assets/sounds/${SOUND_FILENAMES.timerDone}`,
 };

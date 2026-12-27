@@ -3,6 +3,7 @@ import {
   BookMarked,
   BookOpen,
   ChefHat,
+  Hand,
   Refrigerator,
   Sparkles,
 } from 'lucide-react';
@@ -10,6 +11,7 @@ import type { ComponentType } from 'react';
 import type { LangCode, RouteId, TabId } from '../types/shell';
 import { TRANSLATIONS } from '../core/i18n';
 import { TAB_ORDER } from './ShellHeader';
+import { HANDS_LABEL } from './HandsFreePage';
 
 const TAB_ICONS: Record<TabId, ComponentType<{ className?: string; strokeWidth?: number }>> = {
   A: Refrigerator,
@@ -34,7 +36,7 @@ export function MobileBottomNav({ lang, activeRoute, onNavigate }: MobileBottomN
       aria-label={t.mobileNavAria}
       className="kc-bottom-bar kc-no-print fixed inset-x-0 bottom-0 z-40 lg:hidden"
     >
-      <div className="mx-auto grid h-[60px] max-w-2xl grid-cols-6 items-center px-1">
+      <div className="mx-auto grid h-[60px] max-w-2xl grid-cols-7 items-center px-1">
         {TAB_ORDER.map((tabId) => {
           const tab = t.tabs[tabId];
           const Icon = TAB_ICONS[tabId];
@@ -65,6 +67,18 @@ export function MobileBottomNav({ lang, activeRoute, onNavigate }: MobileBottomN
             </button>
           );
         })}
+        <button
+          type="button"
+          onClick={() => onNavigate('HF')}
+          aria-current={activeRoute === 'HF' ? 'page' : undefined}
+          className="kc-focus-ring flex h-full min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl px-1"
+          style={{ color: activeRoute === 'HF' ? 'var(--kc-accent)' : 'var(--kc-text-muted)' }}
+        >
+          <Hand className="h-[19px] w-[19px] shrink-0" />
+          <span className="max-w-full truncate text-[10px] font-semibold leading-tight tracking-tight">
+            {HANDS_LABEL[lang]}
+          </span>
+        </button>
       </div>
     </nav>
   );

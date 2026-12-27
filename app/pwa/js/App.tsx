@@ -31,6 +31,8 @@ import { stopSpeech } from './core/tts';
 import { SplashScreen } from './components/SplashScreen';
 import { ShellHeader } from './components/ShellHeader';
 import { HandsFreeModal } from './components/HandsFreeModal';
+import { HandsFreePage } from './components/HandsFreePage';
+import { LaunchSplash } from './components/LaunchSplash';
 import { FavoritesModal } from './components/FavoritesModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { TabAFrigo } from './components/tabA/TabAFrigo';
@@ -53,8 +55,25 @@ export default function App() {
   const [pendingTabASection, setPendingTabASection] = useState<TabASectionId | null>(null);
   const [splashState, setSplashState] = useState<{ open: boolean; autoLaunch: boolean }>({
     open: true,
-    autoLaunch: true,
+    autoLaunch: false,
   });
+  // Set by a flag click just before the page reloads in the chosen language
+  const [launching, setLaunching] = useState<boolean>(() => {
+    try {
+      return window.sessionStorage.getItem('kc_launch') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const handleLaunchDone = useCallback(() => {
+    try {
+      window.sessionStorage.removeItem('kc_launch');
+    } catch {
+      // ignore
+    }
+    setLaunching(false);
+    setSplashState({ open: false, autoLaunch: false });
+  }, []);
 
   // Tab A & P.2 persisted state (strictly via window.KCStorage)
   const [stock, setStock] = useState<FridgeItem[]>(() => loadFridgeStock(resolveInitialLanguage()));
@@ -266,7 +285,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full" style={{ backgroundColor: 'var(--kc-bg)' }}>
-      {splashState.open && (
+      {launching && <LaunchSplash lang={lang} onDone={handleLaunchDone} />}
+
+      {!launching && splashState.open && (
         <SplashScreen
           lang={lang}
           autoLaunch={splashState.autoLaunch}
@@ -288,7 +309,7 @@ export default function App() {
           onChangeCurrency={handleChangeCurrency}
           onNavigate={setActiveRoute}
           onOpenSplash={handleOpenSplash}
-          onOpenHandsFree={() => handleLaunchHandsFree()}
+          onOpenHandsFree={() => setActiveRoute('HF')}
           onOpenFavorites={() => setFavoritesOpen(true)}
         />
 
@@ -368,6 +389,8 @@ export default function App() {
               onJumpToTabA={handleJumpToTabA}
               onOpenP2={() => setActiveRoute('P2')}
             />
+          ) : activeRoute === 'HF' ? (
+            <HandsFreePage lang={lang} onStart={() => handleLaunchHandsFree()} />
           ) : activeRoute === 'P2' ? (
             <ShoppingListP2
               lang={lang}

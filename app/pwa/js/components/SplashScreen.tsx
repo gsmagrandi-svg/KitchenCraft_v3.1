@@ -56,6 +56,11 @@ export function SplashScreen({ lang, autoLaunch, onEnter }: SplashScreenProps) {
 
   const handleFlagClick = (code: LangCode) => {
     // Locked behavior: save kc_lang via window.KCStorage and reload ./index.html?lang=<code>
+    try {
+      window.sessionStorage.setItem('kc_launch', '1');
+    } catch {
+      // storage blocked: the app simply opens without the launch splash
+    }
     persistAndReloadLanguage(code);
   };
 

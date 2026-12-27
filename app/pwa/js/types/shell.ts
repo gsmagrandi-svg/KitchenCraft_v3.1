@@ -19,11 +19,11 @@ export type CurrencyCode =
 
 export type TabId = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 
-export type UtilityPageId = 'P2' | 'P4' | 'P5';
+export type UtilityPageId = 'P2' | 'P4' | 'P5' | 'HF';
 
 export type RouteId = TabId | UtilityPageId;
 
-export type SoundKey = 'prep' | 'oven' | 'done' | 'timerStart' | 'timerReset' | 'timerDone';
+export type SoundKey = 'prep' | 'oven' | 'done' | 'timerStart' | 'timerStop' | 'timerReset' | 'timerDone';
 
 export interface KCStorageAPI {
   get: (key: string) => string | null;

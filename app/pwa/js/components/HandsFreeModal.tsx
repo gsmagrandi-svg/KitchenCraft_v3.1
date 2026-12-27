@@ -100,7 +100,7 @@ const COPY: Record<LangCode, HandsFreeCopy> = {
     stopRead: 'إيقاف',
     actionTriggered: 'تم تنفيذ الأمر',
     favStar: 'مفضلة',
-    noVoice: 'لا يتوفر صوت عربي مثبت على هذا الجهاز أو المتصفح حالياً.',
+    noVoice: 'لا يوجد صوت عربي على هذا الجهاز. في أندرويد ثبّت الصوت العربي من إعدادات «تحويل النص إلى كلام»، وفي ويندوز جرّب متصفح Edge ثم أعد المحاولة.',
   },
   en: {
     badge: 'Hands-Free',
