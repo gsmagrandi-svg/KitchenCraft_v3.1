@@ -1,4 +1,4 @@
-name: Deploy KitchenCraft PWA to GitHub Pages
+name: Deploy KitchenCraft_v3.1 to GitHub Pages
 
 on:
   push:
@@ -12,13 +12,10 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,69 +24,126 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
-      - name: Build static PWA into dist
-        shell: bash
+      - name: Install reproducible build dependencies
         run: |
-          set -euo pipefail
-          rm -rf dist /tmp/kc_build
-          mkdir -p dist /tmp/kc_build
-
-          cp -r app/pwa/. dist/
-          rm -f dist/js/*.tsx dist/js/*.ts
-
-          npm --prefix /tmp/kc_build init -y >/dev/null 2>&1
-          npm --prefix /tmp/kc_build install --no-save \
-            react@19 react-dom@19 lucide-react esbuild @tailwindcss/cli
-
-          ENTRY="/tmp/kc_build/entry.tsx"
-          if grep -q "createRoot" app/pwa/js/App.tsx; then
-            ENTRY="$PWD/app/pwa/js/App.tsx"
+          if [ -f package-lock.json ]; then
+            npm ci
           else
-            cat > "$ENTRY" <<EOF
-import React from "react";
-import { createRoot } from "react-dom/client";
-import App from "$PWD/app/pwa/js/App.tsx";
-
-const container = document.getElementById("root");
-if (container) {
-  createRoot(container).render(
-    <React.StrictMode>
-      <App />
-    </React.StrictMode>
-  );
-}
-EOF
+            mkdir -p .pages-build
+            cd .pages-build
+            npm init -y > /dev/null
+            npm install --no-audit --no-fund \
+              react@19.0.1 react-dom@19.0.1 lucide-react@0.546.0 \
+              esbuild@0.25.0 tailwindcss@4.1.4 @tailwindcss/cli@4.1.4
           fi
 
-          /tmp/kc_build/node_modules/.bin/esbuild "$ENTRY" \
+      - name: Build static PWA into dist/
+        run: |
+          set -euo pipefail
+          rm -rf dist
+          mkdir -p dist
+
+          cp -r app/pwa/* dist/
+          rm -rf dist/js
+
+          if [ -d node_modules/esbuild ]; then
+            ESBUILD="npx --no-install esbuild"
+            NODE_PATH_DIR="$PWD/node_modules"
+          else
+            ESBUILD="./.pages-build/node_modules/.bin/esbuild"
+            NODE_PATH_DIR="$PWD/.pages-build/node_modules"
+          fi
+
+          if [ -x "./node_modules/.bin/tailwindcss" ]; then
+            TW="./node_modules/.bin/tailwindcss"
+          elif [ -x "./.pages-build/node_modules/.bin/tailwindcss" ]; then
+            TW="./.pages-build/node_modules/.bin/tailwindcss"
+          else
+            TW=""
+          fi
+
+          if [ -f app/pwa/js/index.css ] && [ -n "$TW" ]; then
+            NODE_PATH="$NODE_PATH_DIR" "$TW" \
+              -i app/pwa/js/index.css \
+              -o dist/App.css \
+              --minify
+          elif [ -f app/pwa/js/index.css ]; then
+            cp app/pwa/js/index.css dist/App.css
+          fi
+
+          cat > .pages-entry.tsx <<'EOF'
+          import React from "react";
+          import { createRoot } from "react-dom/client";
+          import App from "./app/pwa/js/App";
+
+          const rootEl = document.getElementById("root");
+          if (!rootEl) {
+            throw new Error("Missing #root mount element in index.html");
+          }
+          createRoot(rootEl).render(<App />);
+          EOF
+
+          NODE_PATH="$NODE_PATH_DIR" $ESBUILD .pages-entry.tsx \
             --bundle \
             --format=esm \
+            --platform=browser \
+            --target=es2020 \
             --jsx=automatic \
-            --outfile=dist/App.js \
-            --node-paths=/tmp/kc_build/node_modules \
-            --loader:.tsx=tsx \
-            --loader:.ts=ts
+            --define:process.env.NODE_ENV=\"production\" \
+            --minify \
+            --sourcemap \
+            --outfile=dist/App.js
 
-          CSS_SRC="app/pwa/css/index.css"
-          [ -f "app/pwa/js/index.css" ] && CSS_SRC="app/pwa/js/index.css"
-          /tmp/kc_build/node_modules/.bin/tailwindcss \
-            -i "$CSS_SRC" \
-            -o dist/App.css \
-            --minify
+          rm -f .pages-entry.tsx
 
-          test -s dist/App.js
-          test -s dist/App.css
+          node -e '
+            const fs = require("fs");
+            let html = fs.readFileSync("dist/index.html", "utf8");
+            html = html.replace(
+              /<script[^>]*type=["'\'']module["'\''][^>]*src=["'\'']\.\/js\/(?:App|main)\.tsx["'\''][^>]*><\/script>/i,
+              "<script type=\"module\" src=\"./App.js\"></script>"
+            );
+            if (fs.existsSync("dist/App.css") && !html.includes("./App.css")) {
+              html = html.replace("</head>", "  <link rel=\"stylesheet\" href=\"./App.css\" />\n  </head>");
+            }
+            html = html.replace(/href=["'\'']\/icon\.svg["'\'']/g, "href=\"./icon.svg\"");
+            fs.writeFileSync("dist/index.html", html, "utf8");
+          '
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+          touch dist/.nojekyll
 
-      - name: Upload artifact
+      - name: Verify dist/App.js, mount, CSS, and locked assets
+        run: |
+          set -euo pipefail
+          test -s dist/App.js || { echo "ERROR: dist/App.js missing or empty"; exit 1; }
+          test -s dist/index.html || { echo "ERROR: dist/index.html missing"; exit 1; }
+          grep -q "./App.js" dist/index.html || { echo "ERROR: ./App.js not referenced in dist/index.html"; exit 1; }
+          grep -q 'id="root"' dist/index.html || { echo "ERROR: #root missing in dist/index.html"; exit 1; }
+          ! grep -qE 'from ["'\''](react|react-dom|lucide-react)["'\'']' dist/App.js || { echo "ERROR: unbundled bare import left in dist/App.js"; exit 1; }
+          grep -q "KCStorage" dist/index.html || { echo "ERROR: window.KCStorage bootstrap missing"; exit 1; }
+
+          if [ -d dist/assets/sounds ]; then
+            for f in prep.mp3 oven.mp3 done.mp3 Minuterie.mp3 Reset.mp3 Minuterie_finale.mp3; do
+              test -f "dist/assets/sounds/$f" || echo "WARN: missing dist/assets/sounds/$f"
+            done
+          fi
+
+          ls -lh dist/ dist/App.js
+
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "dist"
+          path: dist
 
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

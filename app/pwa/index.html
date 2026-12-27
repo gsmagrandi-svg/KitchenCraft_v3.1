@@ -21,6 +21,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="KitchenCraft" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="stylesheet" href="./App.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -146,15 +147,16 @@
             '<line x1="88" y1="276" x2="192" y2="276" stroke="#b4692e" stroke-width="14"/>' +
             '</g></svg>';
           var iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+          var baseUrl = new URL('./', window.location.href).toString();
           var manifest = {
-            id: origin + '/',
+            id: baseUrl,
             name: 'KitchenCraft_v3.1',
             short_name: 'KitchenCraft',
             description: 'Trilingual (FR / AR / EN) anti-waste culinary assistant and meal planner.',
             lang: lang,
             dir: lang === 'ar' ? 'rtl' : 'ltr',
-            start_url: origin + '/index.html',
-            scope: origin + '/',
+            start_url: new URL('./index.html', baseUrl).toString(),
+            scope: baseUrl,
             display: 'standalone',
             background_color: '#c9a876',
             theme_color: '#c9a876',
