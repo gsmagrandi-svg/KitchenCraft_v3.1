@@ -4,14 +4,17 @@ import {
   BookMarked,
   BookOpen,
   ChefHat,
+  Heart,
   Home,
+  Mic,
   Refrigerator,
   Settings,
   ShoppingCart,
   Sparkles,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
-import type { LangCode, RouteId, TabId } from '../types/shell';
+import type { CurrencyCode, LangCode, RouteId, TabId } from '../types/shell';
+import { LOCKED_CURRENCIES } from '../core/currencies';
 import { formatNumber, TRANSLATIONS } from '../core/i18n';
 import { NAV_TOOLTIPS } from '../core/navTooltips';
 import { TAB_A_I18N } from '../core/tabAI18n';
@@ -29,11 +32,38 @@ const TAB_ICONS: Record<TabId, ComponentType<{ className?: string; strokeWidth?:
 
 interface ShellHeaderProps {
   lang: LangCode;
+  currency: CurrencyCode;
   activeRoute: RouteId;
   shoppingCount?: number;
+  favoriteCount?: number;
+  handsFreeOpen?: boolean;
+  onChangeCurrency: (currency: CurrencyCode) => void;
   onNavigate: (route: RouteId) => void;
   onOpenSplash: () => void;
+  onOpenHandsFree: () => void;
+  onOpenFavorites: () => void;
 }
+
+const HEADER_A11Y: Record<
+  LangCode,
+  { handsFree: string; favorites: string; currency: string }
+> = {
+  fr: {
+    handsFree: 'Mains libres — navigation vocale',
+    favorites: 'Mes recettes favorites',
+    currency: 'Devise',
+  },
+  ar: {
+    handsFree: 'وضع الطهي بدون لمس — تحكم صوتي',
+    favorites: 'وصفاتي المفضلة',
+    currency: 'العملة',
+  },
+  en: {
+    handsFree: 'Hands-free — voice navigation',
+    favorites: 'Saved favorite recipes',
+    currency: 'Currency',
+  },
+};
 
 /**
  * Layout.jpg inspired navigation:
@@ -42,15 +72,25 @@ interface ShellHeaderProps {
  */
 export function ShellHeader({
   lang,
+  currency,
   activeRoute,
   shoppingCount = 0,
+  favoriteCount = 0,
+  handsFreeOpen = false,
+  onChangeCurrency,
   onNavigate,
   onOpenSplash,
+  onOpenHandsFree,
+  onOpenFavorites,
 }: ShellHeaderProps) {
   const t = TRANSLATIONS[lang];
+  const a11y = HEADER_A11Y[lang];
   const formattedCount = formatNumber(shoppingCount, lang);
+  const formattedFavCount = formatNumber(favoriteCount, lang);
   const p2BaseLabel = TAB_A_I18N[lang].sectionNav.p2;
   const p2Label = shoppingCount > 0 ? `${p2BaseLabel} (${formattedCount})` : p2BaseLabel;
+  const favLabel =
+    favoriteCount > 0 ? `${a11y.favorites} (${formattedFavCount})` : a11y.favorites;
 
   return (
     <>
@@ -193,18 +233,88 @@ export function ShellHeader({
             </span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {/* Keep P.2 visible on < 768px / tablet header */}
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            {/* Compact 13-currency selector (untextured, declarative, zero FX conversion) */}
+            <select
+              aria-label={a11y.currency}
+              title={a11y.currency}
+              value={currency}
+              onChange={(e) => onChangeCurrency(e.target.value as CurrencyCode)}
+              dir="ltr"
+              className="kc-focus-ring hidden h-8 rounded-lg border px-1.5 text-[11px] font-bold tabular-nums min-[420px]:block sm:h-9 sm:px-2 sm:text-xs"
+              style={{
+                borderColor: 'var(--kc-border-strong)',
+                backgroundColor: 'var(--kc-surface-raised)',
+                color: 'var(--kc-text)',
+                backgroundImage: 'none',
+              }}
+            >
+              {LOCKED_CURRENCIES.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.code}
+                </option>
+              ))}
+            </select>
+
+            {/* Hands-Free Vocal Button aligned right next to currency selector */}
+            <button
+              type="button"
+              onClick={onOpenHandsFree}
+              title={a11y.handsFree}
+              aria-label={a11y.handsFree}
+              aria-haspopup="dialog"
+              aria-expanded={handsFreeOpen}
+              className={`${
+                handsFreeOpen ? 'kc-btn-b2-primary' : 'kc-btn-b2'
+              } kc-focus-ring relative h-8 w-8 shrink-0 p-0 sm:h-9 sm:w-9`}
+            >
+              <Mic
+                className="h-4 w-4 animate-pulse"
+                strokeWidth={2.2}
+                style={{ color: handsFreeOpen ? 'var(--kc-accent-ink)' : 'var(--kc-accent)' }}
+              />
+            </button>
+
+            {/* Global Favorites Heart Button (opens Favorites modal) */}
+            <button
+              type="button"
+              onClick={onOpenFavorites}
+              title={favLabel}
+              aria-label={favLabel}
+              aria-haspopup="dialog"
+              className="kc-btn-b2 kc-focus-ring relative h-8 min-w-[32px] shrink-0 gap-1 px-1.5 sm:h-9 sm:min-w-[36px] sm:px-2"
+            >
+              <Heart
+                className={`h-4 w-4 shrink-0 transition-transform ${
+                  favoriteCount > 0 ? 'fill-red-500 text-red-500' : ''
+                }`}
+                strokeWidth={2.1}
+              />
+              {favoriteCount > 0 && (
+                <span
+                  dir="ltr"
+                  className="hidden min-w-[16px] rounded-full px-1 py-0.5 text-center text-[10px] font-bold leading-none tabular-nums min-[390px]:inline-block"
+                  style={{
+                    backgroundColor: 'rgba(239, 68, 68, 0.14)',
+                    color: '#b91c1c',
+                  }}
+                >
+                  {formattedFavCount}
+                </span>
+              )}
+            </button>
+
+            {/* Keep Missing ingredients visible on < 768px / tablet header */}
             <button
               type="button"
               onClick={() => onNavigate('P2')}
               title={NAV_TOOLTIPS[lang].missing.tooltip}
               aria-label={`${p2Label} — ${NAV_TOOLTIPS[lang].missing.tooltip}`}
               aria-current={activeRoute === 'P2' ? 'page' : undefined}
-              className={`${activeRoute === 'P2' ? 'kc-btn-b2-primary' : 'kc-btn-b2'} kc-focus-ring h-8 max-w-[116px] gap-1 px-2 text-xs sm:h-9 sm:max-w-none sm:gap-1.5 sm:px-3 lg:hidden`}
+              className={`${activeRoute === 'P2' ? 'kc-btn-b2-primary' : 'kc-btn-b2'} kc-focus-ring h-8 max-w-[96px] gap-1 px-2 text-xs sm:h-9 sm:max-w-none sm:gap-1.5 sm:px-3 lg:hidden`}
             >
               <ShoppingCart className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} />
-              <span className="truncate">{t.p2ShortLabel}</span>
+              <span className="hidden truncate min-[480px]:inline">{t.p2ShortLabel}</span>
               {shoppingCount > 0 && (
                 <span
                   dir="ltr"
@@ -224,7 +334,7 @@ export function ShellHeader({
               onClick={onOpenSplash}
               title={t.shortcuts.home}
               aria-label={t.shortcuts.home}
-              className="kc-btn-b2 kc-focus-ring h-8 w-8 shrink-0 p-0 sm:h-9 sm:w-9"
+              className="kc-btn-b2 kc-focus-ring hidden h-8 w-8 shrink-0 p-0 sm:inline-flex sm:h-9 sm:w-9"
             >
               <Home className="h-4 w-4" strokeWidth={2} />
             </button>
@@ -235,7 +345,7 @@ export function ShellHeader({
               title={t.shortcuts.impact}
               aria-label={t.shortcuts.impact}
               aria-current={activeRoute === 'P4' ? 'page' : undefined}
-              className={`${activeRoute === 'P4' ? 'kc-btn-b2-primary' : 'kc-btn-b2'} kc-focus-ring h-8 w-8 shrink-0 p-0 sm:h-9 sm:w-9`}
+              className={`${activeRoute === 'P4' ? 'kc-btn-b2-primary' : 'kc-btn-b2'} kc-focus-ring hidden h-8 w-8 shrink-0 p-0 sm:inline-flex sm:h-9 sm:w-9`}
             >
               <BarChart3 className="h-4 w-4" strokeWidth={2} />
             </button>

@@ -26,9 +26,12 @@ import {
   selectRotatedRecipes,
 } from './core/fridgeUtils';
 import { KC_KEYS, kcStore } from './core/storage';
+import { loadFavorites, saveFavorites, toggleFavoriteId } from './core/favorites';
 import { stopSpeech } from './core/tts';
 import { SplashScreen } from './components/SplashScreen';
 import { ShellHeader } from './components/ShellHeader';
+import { HandsFreeModal } from './components/HandsFreeModal';
+import { FavoritesModal } from './components/FavoritesModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { TabAFrigo } from './components/tabA/TabAFrigo';
 import { TabBCatalogue, type TabASectionId } from './components/tabB/TabBCatalogue';
@@ -58,6 +61,11 @@ export default function App() {
   const [servings, setServingsState] = useState<number>(() => loadServings());
   const [recipes, setRecipes] = useState<RecipeItem[]>(() => selectRotatedRecipes(false));
   const [shoppingList, setShoppingList] = useState<ShoppingListItem[]>(() => loadShoppingList());
+  const [favorites, setFavorites] = useState<string[]>(() => loadFavorites());
+  const [handsFreeOpen, setHandsFreeOpen] = useState(false);
+  const [handsFreeRecipeId, setHandsFreeRecipeId] = useState<string | null>(null);
+  const [favoritesOpen, setFavoritesOpen] = useState(false);
+  const [pendingTabBRecipeId, setPendingTabBRecipeId] = useState<string | null>(null);
 
   useEffect(() => {
     attachKCAudioToWindow();
@@ -74,6 +82,10 @@ export default function App() {
   useEffect(() => {
     saveShoppingList(shoppingList);
   }, [shoppingList]);
+
+  useEffect(() => {
+    saveFavorites(favorites);
+  }, [favorites]);
 
   // Stop any running Web Speech synthesis when switching tabs or language
   useEffect(() => {
@@ -219,6 +231,25 @@ export default function App() {
     setPendingTabASection(null);
   }, []);
 
+  const handleToggleFavorite = useCallback((recipeId: string) => {
+    setFavorites((prev) => toggleFavoriteId(prev, recipeId));
+  }, []);
+
+  const handleOpenRecipeInCatalog = useCallback((recipeId: string) => {
+    setPendingTabBRecipeId(recipeId);
+    setActiveRoute('B');
+  }, []);
+
+  const handleTabBRecipeConsumed = useCallback(() => {
+    setPendingTabBRecipeId(null);
+  }, []);
+
+  const handleLaunchHandsFree = useCallback((recipeId?: string) => {
+    setHandsFreeRecipeId(recipeId ?? null);
+    setFavoritesOpen(false);
+    setHandsFreeOpen(true);
+  }, []);
+
   const handleResetStorage = useCallback(() => {
     kcStore.clear();
     const fallbackLang = resolveInitialLanguage();
@@ -229,6 +260,7 @@ export default function App() {
     setServingsState(4);
     setStock(loadFridgeStock(fallbackLang));
     setShoppingList([]);
+    setFavorites([]);
     setRecipes(selectRotatedRecipes(false));
   }, []);
 
@@ -248,10 +280,16 @@ export default function App() {
       >
         <ShellHeader
           lang={lang}
+          currency={currency}
           activeRoute={activeRoute}
           shoppingCount={uncheckedShoppingCount}
+          favoriteCount={favorites.length}
+          handsFreeOpen={handsFreeOpen}
+          onChangeCurrency={handleChangeCurrency}
           onNavigate={setActiveRoute}
           onOpenSplash={handleOpenSplash}
+          onOpenHandsFree={() => handleLaunchHandsFree()}
+          onOpenFavorites={() => setFavoritesOpen(true)}
         />
 
         <main className="flex-1 pt-14 pb-20 lg:pb-10">
@@ -289,6 +327,10 @@ export default function App() {
               onMergeToShoppingList={handleMergeToShoppingList}
               onJumpToTabA={handleJumpToTabA}
               onOpenP2={() => setActiveRoute('P2')}
+              favorites={favorites}
+              onToggleFavorite={handleToggleFavorite}
+              initialRecipeId={pendingTabBRecipeId}
+              onInitialRecipeConsumed={handleTabBRecipeConsumed}
             />
           ) : activeRoute === 'C' ? (
             <TabCIdeas
@@ -369,6 +411,24 @@ export default function App() {
 
         <OfflineBanner lang={lang} />
       </div>
+
+      <HandsFreeModal
+        open={handsFreeOpen}
+        lang={lang}
+        favorites={favorites}
+        initialRecipeId={handsFreeRecipeId}
+        onClose={() => setHandsFreeOpen(false)}
+      />
+
+      <FavoritesModal
+        open={favoritesOpen}
+        lang={lang}
+        favorites={favorites}
+        onClose={() => setFavoritesOpen(false)}
+        onToggleFavorite={handleToggleFavorite}
+        onOpenRecipeInCatalog={handleOpenRecipeInCatalog}
+        onLaunchHandsFree={(id) => handleLaunchHandsFree(id)}
+      />
     </div>
   );
 }

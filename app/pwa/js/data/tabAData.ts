@@ -1,0 +1,362 @@
+import type { IngredientCatalogItem, RecipeItem } from '../types/fridge';
+
+/**
+ * Clean trilingual starter catalog (ready to swap when full local datasets are provided).
+ * Categories match A.1 quick-add chips: Vegetables, Meat, Dairy, Spices.
+ */
+export const STARTER_INGREDIENTS: readonly IngredientCatalogItem[] = [
+  // Vegetables
+  { id: 'tomato', category: 'vegetables', name: { fr: 'Tomates', ar: 'طماطم', en: 'Tomatoes' }, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, defaultQty: 4, defaultUnitPrice: 0.65, defaultShelfLifeDays: 5 },
+  { id: 'onion', category: 'vegetables', name: { fr: 'Oignons', ar: 'بصل', en: 'Onions' }, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, defaultQty: 2, defaultUnitPrice: 0.45, defaultShelfLifeDays: 14 },
+  { id: 'garlic', category: 'vegetables', name: { fr: 'Ail', ar: 'ثوم', en: 'Garlic' }, unit: { fr: 'gousses', ar: 'فصوص', en: 'cloves' }, defaultQty: 4, defaultUnitPrice: 0.15, defaultShelfLifeDays: 21 },
+  { id: 'zucchini', category: 'vegetables', name: { fr: 'Courgettes', ar: 'كوسة', en: 'Zucchini' }, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, defaultQty: 2, defaultUnitPrice: 0.9, defaultShelfLifeDays: 2 },
+  { id: 'carrot', category: 'vegetables', name: { fr: 'Carottes', ar: 'جزر', en: 'Carrots' }, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, defaultQty: 4, defaultUnitPrice: 0.4, defaultShelfLifeDays: 10 },
+  { id: 'potato', category: 'vegetables', name: { fr: 'Pommes de terre', ar: 'بطاطس', en: 'Potatoes' }, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, defaultQty: 5, defaultUnitPrice: 0.45, defaultShelfLifeDays: 18 },
+  { id: 'bell_pepper', category: 'vegetables', name: { fr: 'Poivron rouge', ar: 'فلفل أحمر', en: 'Bell pepper' }, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, defaultQty: 2, defaultUnitPrice: 1.1, defaultShelfLifeDays: 4 },
+  { id: 'spinach', category: 'vegetables', name: { fr: 'Épinards frais', ar: 'سبانخ طازجة', en: 'Fresh spinach' }, unit: { fr: 'poignées', ar: 'حفنة', en: 'handfuls' }, defaultQty: 2, defaultUnitPrice: 1.25, defaultShelfLifeDays: 1 },
+  { id: 'chickpeas', category: 'vegetables', name: { fr: 'Pois chiches', ar: 'حمص مطبوخ', en: 'Chickpeas' }, unit: { fr: 'portions', ar: 'حصص', en: 'cups' }, defaultQty: 2, defaultUnitPrice: 0.95, defaultShelfLifeDays: 30 },
+  { id: 'eggplant', category: 'vegetables', name: { fr: 'Aubergine', ar: 'باذنجان', en: 'Eggplant' }, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, defaultQty: 1, defaultUnitPrice: 1.4, defaultShelfLifeDays: 3 },
+  { id: 'lemon', category: 'vegetables', name: { fr: 'Citron', ar: 'ليمون', en: 'Lemon' }, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, defaultQty: 2, defaultUnitPrice: 0.55, defaultShelfLifeDays: 12 },
+
+  // Meat & Proteins
+  { id: 'chicken', category: 'meat', name: { fr: 'Blanc de poulet', ar: 'صدر دجاج', en: 'Chicken breast' }, unit: { fr: 'portions', ar: 'قطع', en: 'portions' }, defaultQty: 2, defaultUnitPrice: 2.6, defaultShelfLifeDays: 2 },
+  { id: 'beef', category: 'meat', name: { fr: 'Viande hachée', ar: 'لحم مفروم', en: 'Ground beef' }, unit: { fr: 'portions', ar: 'حصص', en: 'portions' }, defaultQty: 2, defaultUnitPrice: 3.1, defaultShelfLifeDays: 1 },
+  { id: 'eggs', category: 'meat', name: { fr: 'Œufs', ar: 'بيض', en: 'Eggs' }, unit: { fr: 'pcs', ar: 'بيضات', en: 'pcs' }, defaultQty: 6, defaultUnitPrice: 0.35, defaultShelfLifeDays: 9 },
+  { id: 'tuna', category: 'meat', name: { fr: 'Thon au naturel', ar: 'تونة طبيعية', en: 'Canned tuna' }, unit: { fr: 'boîtes', ar: 'علب', en: 'cans' }, defaultQty: 2, defaultUnitPrice: 1.8, defaultShelfLifeDays: 90 },
+  { id: 'salmon', category: 'meat', name: { fr: 'Pavé de saumon', ar: 'فيليه سلمون', en: 'Salmon fillet' }, unit: { fr: 'portions', ar: 'قطع', en: 'portions' }, defaultQty: 2, defaultUnitPrice: 4.2, defaultShelfLifeDays: 2 },
+
+  // Dairy
+  { id: 'milk', category: 'dairy', name: { fr: 'Lait', ar: 'حليب', en: 'Milk' }, unit: { fr: 'verres', ar: 'أكواب', en: 'cups' }, defaultQty: 4, defaultUnitPrice: 0.45, defaultShelfLifeDays: 4 },
+  { id: 'yogurt', category: 'dairy', name: { fr: 'Yaourt nature', ar: 'زبادي طبيعي', en: 'Plain yogurt' }, unit: { fr: 'pots', ar: 'علب', en: 'cups' }, defaultQty: 2, defaultUnitPrice: 0.65, defaultShelfLifeDays: 2 },
+  { id: 'cheese', category: 'dairy', name: { fr: 'Fromage râpé', ar: 'جبن مبشور', en: 'Grated cheese' }, unit: { fr: 'portions', ar: 'حصص', en: 'portions' }, defaultQty: 3, defaultUnitPrice: 0.9, defaultShelfLifeDays: 7 },
+  { id: 'butter', category: 'dairy', name: { fr: 'Beurre', ar: 'زبدة', en: 'Butter' }, unit: { fr: 'c. à s.', ar: 'ملاعق', en: 'tbsp' }, defaultQty: 4, defaultUnitPrice: 0.3, defaultShelfLifeDays: 14 },
+  { id: 'cream', category: 'dairy', name: { fr: 'Crème fraîche', ar: 'كريمة طبخ', en: 'Cooking cream' }, unit: { fr: 'portions', ar: 'حصص', en: 'portions' }, defaultQty: 2, defaultUnitPrice: 0.95, defaultShelfLifeDays: 3 },
+
+  // Spices & Pantry Basics
+  { id: 'cumin', category: 'spices', name: { fr: 'Cumin', ar: 'كمون', en: 'Cumin' }, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, defaultQty: 4, defaultUnitPrice: 0.12, defaultShelfLifeDays: 180 },
+  { id: 'paprika', category: 'spices', name: { fr: 'Paprika doux', ar: 'بابريكا حلوة', en: 'Sweet paprika' }, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, defaultQty: 4, defaultUnitPrice: 0.12, defaultShelfLifeDays: 180 },
+  { id: 'turmeric', category: 'spices', name: { fr: 'Curcuma', ar: 'كركم', en: 'Turmeric' }, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, defaultQty: 4, defaultUnitPrice: 0.15, defaultShelfLifeDays: 180 },
+  { id: 'olive_oil', category: 'spices', name: { fr: 'Huile d’olive', ar: 'زيت زيتون', en: 'Olive oil' }, unit: { fr: 'c. à s.', ar: 'ملاعق', en: 'tbsp' }, defaultQty: 6, defaultUnitPrice: 0.25, defaultShelfLifeDays: 120 },
+  { id: 'ginger', category: 'spices', name: { fr: 'Gingembre', ar: 'زنجبيل', en: 'Ginger' }, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, defaultQty: 3, defaultUnitPrice: 0.18, defaultShelfLifeDays: 20 },
+  { id: 'black_pepper', category: 'spices', name: { fr: 'Poivre noir', ar: 'فلفل أسود', en: 'Black pepper' }, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, defaultQty: 5, defaultUnitPrice: 0.1, defaultShelfLifeDays: 180 },
+  { id: 'parsley', category: 'spices', name: { fr: 'Persil frais', ar: 'بقدونس طازج', en: 'Fresh parsley' }, unit: { fr: 'bouquets', ar: 'حزمة', en: 'bunches' }, defaultQty: 1, defaultUnitPrice: 0.8, defaultShelfLifeDays: 2 },
+] as const;
+
+/**
+ * 16 trilingual starter recipes so each launch rotates 8 different recipes
+ * via window.KCStorage ('kc_last_seen_recipes').
+ */
+export const STARTER_RECIPES: readonly RecipeItem[] = [
+  {
+    id: 'r01',
+    category: 'vegetables',
+    prepMinutes: 20,
+    difficulty: 'easy',
+    title: { fr: 'Shakshuka express aux poivrons', ar: 'شكشوكة سريعة بالفلفل', en: 'Quick Pepper Shakshuka' },
+    description: { fr: 'Tomates mijotées, poivron doux, cumin et œufs coulants.', ar: 'طماطم مطهوة مع فلفل حلو وكمون وبيض.', en: 'Simmered tomatoes, sweet bell pepper, cumin, and poached eggs.' },
+    ingredients: [
+      { catalogId: 'tomato', name: { fr: 'Tomates', ar: 'طماطم', en: 'Tomatoes' }, qtyFor4: 4, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, unitPrice: 0.65 },
+      { catalogId: 'bell_pepper', name: { fr: 'Poivron rouge', ar: 'فلفل أحمر', en: 'Bell pepper' }, qtyFor4: 1, unit: { fr: 'pcs', ar: 'حبة', en: 'pcs' }, unitPrice: 1.1 },
+      { catalogId: 'onion', name: { fr: 'Oignons', ar: 'بصل', en: 'Onions' }, qtyFor4: 1, unit: { fr: 'pcs', ar: 'حبة', en: 'pcs' }, unitPrice: 0.45 },
+      { catalogId: 'eggs', name: { fr: 'Œufs', ar: 'بيض', en: 'Eggs' }, qtyFor4: 4, unit: { fr: 'pcs', ar: 'بيضات', en: 'pcs' }, unitPrice: 0.35 },
+      { catalogId: 'cumin', name: { fr: 'Cumin', ar: 'كمون', en: 'Cumin' }, qtyFor4: 1, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, unitPrice: 0.12 },
+    ],
+    steps: {
+      fr: ['Émincer l’oignon et le poivron puis les faire revenir.', 'Ajouter les tomates concassées et le cumin, mijoter 10 min.', 'Casser les œufs sur la sauce et couvrir 5 min.'],
+      ar: ['افرم البصل والفلفل وشوحهما في المقلاة.', 'أضف الطماطم والكمون واتركها تتسبك 10 دقائق.', 'اكسر البيض فوق الصلصة وغطِ المقلاة 5 دقائق.'],
+      en: ['Slice onion and pepper and sauté gently until soft.', 'Add crushed tomatoes and cumin; simmer 10 minutes.', 'Crack eggs over the sauce, cover, and cook 5 minutes.'],
+    },
+  },
+  {
+    id: 'r02',
+    category: 'meat',
+    prepMinutes: 25,
+    difficulty: 'easy',
+    title: { fr: 'Poêlée poulet, courgette & curcuma', ar: 'دجاج بالكوسة والكركم', en: 'Turmeric Chicken & Zucchini Skillet' },
+    description: { fr: 'Un plat unique doré et parfumé prêt en moins de 30 minutes.', ar: 'طبق واحد متوازن ولذيذ جاهز في أقل من 30 دقيقة.', en: 'Golden one-pan skillet ready in under 30 minutes.' },
+    ingredients: [
+      { catalogId: 'chicken', name: { fr: 'Blanc de poulet', ar: 'صدر دجاج', en: 'Chicken breast' }, qtyFor4: 2, unit: { fr: 'portions', ar: 'قطع', en: 'portions' }, unitPrice: 2.6 },
+      { catalogId: 'zucchini', name: { fr: 'Courgettes', ar: 'كوسة', en: 'Zucchini' }, qtyFor4: 2, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, unitPrice: 0.9 },
+      { catalogId: 'garlic', name: { fr: 'Ail', ar: 'ثوم', en: 'Garlic' }, qtyFor4: 2, unit: { fr: 'gousses', ar: 'فصوص', en: 'cloves' }, unitPrice: 0.15 },
+      { catalogId: 'turmeric', name: { fr: 'Curcuma', ar: 'كركم', en: 'Turmeric' }, qtyFor4: 1, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, unitPrice: 0.15 },
+      { catalogId: 'olive_oil', name: { fr: 'Huile d’olive', ar: 'زيت زيتون', en: 'Olive oil' }, qtyFor4: 2, unit: { fr: 'c. à s.', ar: 'ملاعق', en: 'tbsp' }, unitPrice: 0.25 },
+    ],
+    steps: {
+      fr: ['Couper le poulet et les courgettes en dés.', 'Saisir le poulet avec l’huile d’olive et le curcuma 8 min.', 'Ajouter courgettes et ail, cuire 10 min à feu vif.'],
+      ar: ['قطع الدجاج والكوسة إلى مكعبات.', 'شوح الدجاج مع زيت الزيتون والكركم لمدة 8 دقائق.', 'أضف الكوسة والثوم واطهِ 10 دقائق على نار متوسطة.'],
+      en: ['Dice chicken and zucchini into even pieces.', 'Sear chicken with olive oil and turmeric for 8 minutes.', 'Toss in zucchini and garlic; cook 10 minutes until tender.'],
+    },
+  },
+  {
+    id: 'r03',
+    category: 'dairy',
+    prepMinutes: 15,
+    difficulty: 'easy',
+    title: { fr: 'Omelette moelleuse épinards & fromage', ar: 'أومليت السبانخ والجبن', en: 'Spinach & Cheese Omelette' },
+    description: { fr: 'Idéale pour sauver des épinards frais et un fond de fromage râpé.', ar: 'مثالية لاستغلال السبانخ الطازجة وبقايا الجبن.', en: 'Perfect for using up fresh spinach and leftover grated cheese.' },
+    ingredients: [
+      { catalogId: 'eggs', name: { fr: 'Œufs', ar: 'بيض', en: 'Eggs' }, qtyFor4: 6, unit: { fr: 'pcs', ar: 'بيضات', en: 'pcs' }, unitPrice: 0.35 },
+      { catalogId: 'spinach', name: { fr: 'Épinards frais', ar: 'سبانخ طازجة', en: 'Fresh spinach' }, qtyFor4: 2, unit: { fr: 'poignées', ar: 'حفنة', en: 'handfuls' }, unitPrice: 1.25 },
+      { catalogId: 'cheese', name: { fr: 'Fromage râpé', ar: 'جبن مبشور', en: 'Grated cheese' }, qtyFor4: 2, unit: { fr: 'portions', ar: 'حصص', en: 'portions' }, unitPrice: 0.9 },
+      { catalogId: 'butter', name: { fr: 'Beurre', ar: 'زبدة', en: 'Butter' }, qtyFor4: 1, unit: { fr: 'c. à s.', ar: 'ملعقة', en: 'tbsp' }, unitPrice: 0.3 },
+    ],
+    steps: {
+      fr: ['Faire fondre les épinards 2 min dans le beurre.', 'Verser les œufs battus et parsemer de fromage râpé.', 'Plier dès que le dessous est doré et servir chaud.'],
+      ar: ['ذبل السبانخ في الزبدة لمدة دقيقتين.', 'اسكب البيض المخفوق وأضف الجبن المبشور.', 'اطوِ الأومليت بعد أن تتماسك وقدّمها ساخنة.'],
+      en: ['Wilt spinach in butter for 2 minutes.', 'Pour in beaten eggs and scatter grated cheese.', 'Fold gently once lightly golden and serve warm.'],
+    },
+  },
+  {
+    id: 'r04',
+    category: 'vegetables',
+    prepMinutes: 30,
+    difficulty: 'easy',
+    title: { fr: 'Velouté de carottes au cumin & yaourt', ar: 'شوربة الجزر بالكمون والزبادي', en: 'Cumin Carrot Soup with Yogurt' },
+    description: { fr: 'Soupe veloutée économique et anti-gaspi avec touche fraîche.', ar: 'شوربة اقتصادية ناعمة بلمسة زبادي منعشة.', en: 'Budget-friendly silky carrot soup finished with cool yogurt.' },
+    ingredients: [
+      { catalogId: 'carrot', name: { fr: 'Carottes', ar: 'جزر', en: 'Carrots' }, qtyFor4: 4, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, unitPrice: 0.4 },
+      { catalogId: 'potato', name: { fr: 'Pommes de terre', ar: 'بطاطس', en: 'Potatoes' }, qtyFor4: 2, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, unitPrice: 0.45 },
+      { catalogId: 'onion', name: { fr: 'Oignons', ar: 'بصل', en: 'Onions' }, qtyFor4: 1, unit: { fr: 'pcs', ar: 'حبة', en: 'pcs' }, unitPrice: 0.45 },
+      { catalogId: 'yogurt', name: { fr: 'Yaourt nature', ar: 'زبادي طبيعي', en: 'Plain yogurt' }, qtyFor4: 1, unit: { fr: 'pots', ar: 'علبة', en: 'cup' }, unitPrice: 0.65 },
+      { catalogId: 'cumin', name: { fr: 'Cumin', ar: 'كمون', en: 'Cumin' }, qtyFor4: 1, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, unitPrice: 0.12 },
+    ],
+    steps: {
+      fr: ['Couper carottes, pommes de terre et oignon en morceaux.', 'Cuire dans l’eau frémissante avec le cumin pendant 20 min.', 'Mixer finement et ajouter une cuillère de yaourt au service.'],
+      ar: ['قطع الجزر والبطاطس والبصل إلى مكعبات.', 'اسلق الخضار مع الكمون لمدة 20 دقيقة.', 'اخلط الشوربة وأضف ملعقة زبادي عند التقديم.'],
+      en: ['Chop carrots, potatoes, and onion roughly.', 'Simmer in water with cumin for 20 minutes until soft.', 'Blend smooth and swirl with plain yogurt to serve.'],
+    },
+  },
+  {
+    id: 'r05',
+    category: 'vegetables',
+    prepMinutes: 22,
+    difficulty: 'easy',
+    title: { fr: 'Pois chiches sautés paprika & citron', ar: 'حمص متبل بالبابريكا والليمون', en: 'Lemon Paprika Chickpea Pan' },
+    description: { fr: 'Recette placard rapide, riche en protéines végétales.', ar: 'وصفة سريعة من خزانة المطبخ غنية بالبروتين.', en: 'Pantry-first protein-packed chickpea skillet.' },
+    ingredients: [
+      { catalogId: 'chickpeas', name: { fr: 'Pois chiches', ar: 'حمص مطبوخ', en: 'Chickpeas' }, qtyFor4: 2, unit: { fr: 'portions', ar: 'حصص', en: 'cups' }, unitPrice: 0.95 },
+      { catalogId: 'garlic', name: { fr: 'Ail', ar: 'ثوم', en: 'Garlic' }, qtyFor4: 2, unit: { fr: 'gousses', ar: 'فصوص', en: 'cloves' }, unitPrice: 0.15 },
+      { catalogId: 'paprika', name: { fr: 'Paprika doux', ar: 'بابريكا حلوة', en: 'Sweet paprika' }, qtyFor4: 1, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, unitPrice: 0.12 },
+      { catalogId: 'lemon', name: { fr: 'Citron', ar: 'ليمون', en: 'Lemon' }, qtyFor4: 1, unit: { fr: 'pcs', ar: 'حبة', en: 'pcs' }, unitPrice: 0.55 },
+      { catalogId: 'parsley', name: { fr: 'Persil frais', ar: 'بقدونس طازج', en: 'Fresh parsley' }, qtyFor4: 1, unit: { fr: 'bouquets', ar: 'حزمة', en: 'bunch' }, unitPrice: 0.8 },
+    ],
+    steps: {
+      fr: ['Faire dorer les pois chiches avec l’huile d’olive et l’ail.', 'Saupoudrer de paprika doux et laisser caraméliser 5 min.', 'Arroser de jus de citron et parsemer de persil frais.'],
+      ar: ['حمر الحمص مع زيت الزيتون والثوم في المقلاة.', 'أضف البابريكا الحلوة وقلب 5 دقائق.', 'اعصر الليمون وزين بالبقدونس الطازج.'],
+      en: ['Toast chickpeas in olive oil with minced garlic.', 'Dust with sweet paprika and caramelize 5 minutes.', 'Finish with fresh lemon juice and chopped parsley.'],
+    },
+  },
+  {
+    id: 'r06',
+    category: 'meat',
+    prepMinutes: 35,
+    difficulty: 'medium',
+    title: { fr: 'Gratin de pommes de terre & viande hachée', ar: 'غراتان البطاطس واللحم المفروم', en: 'Beef & Potato Gratin' },
+    description: { fr: 'Plat familial complet qui valorise lait, pommes de terre et fromage.', ar: 'طبق عائلي مشبع يجمع البطاطس واللحم والجبن.', en: 'Comforting family bake using potatoes, milk, and cheese.' },
+    ingredients: [
+      { catalogId: 'potato', name: { fr: 'Pommes de terre', ar: 'بطاطس', en: 'Potatoes' }, qtyFor4: 5, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, unitPrice: 0.45 },
+      { catalogId: 'beef', name: { fr: 'Viande hachée', ar: 'لحم مفروم', en: 'Ground beef' }, qtyFor4: 2, unit: { fr: 'portions', ar: 'حصص', en: 'portions' }, unitPrice: 3.1 },
+      { catalogId: 'onion', name: { fr: 'Oignons', ar: 'بصل', en: 'Onions' }, qtyFor4: 1, unit: { fr: 'pcs', ar: 'حبة', en: 'pcs' }, unitPrice: 0.45 },
+      { catalogId: 'milk', name: { fr: 'Lait', ar: 'حليب', en: 'Milk' }, qtyFor4: 2, unit: { fr: 'verres', ar: 'أكواب', en: 'cups' }, unitPrice: 0.45 },
+      { catalogId: 'cheese', name: { fr: 'Fromage râpé', ar: 'جبن مبشور', en: 'Grated cheese' }, qtyFor4: 2, unit: { fr: 'portions', ar: 'حصص', en: 'portions' }, unitPrice: 0.9 },
+    ],
+    steps: {
+      fr: ['Émincer les pommes de terre et faire revenir la viande avec l’oignon.', 'Alterner couches de pommes de terre et viande dans un plat.', 'Napper de lait, couvrir de fromage et gratiner 25 min.'],
+      ar: ['قطع البطاطس شرائح وشوح اللحم مع البصل.', 'رتب طبقات البطاطس واللحم في صينية الفرن.', 'اسكب الحليب ورش الجبن واخبز لمدة 25 دقيقة.'],
+      en: ['Thinly slice potatoes and brown beef with diced onion.', 'Layer potatoes and beef inside a baking dish.', 'Pour milk over top, add cheese, and bake 25 minutes.'],
+    },
+  },
+  {
+    id: 'r07',
+    category: 'dairy',
+    prepMinutes: 20,
+    difficulty: 'easy',
+    title: { fr: 'Galettes courgette, yaourt & persil', ar: 'أقراص الكوسة بالزبادي والبقدونس', en: 'Zucchini Yogurt Fritters' },
+    description: { fr: 'Croustillantes dehors, tendres dedans, parfaites anti-gaspi.', ar: 'مقرمشة من الخارج وطرية من الداخل.', en: 'Crispy golden fritters ideal for maturing zucchini.' },
+    ingredients: [
+      { catalogId: 'zucchini', name: { fr: 'Courgettes', ar: 'كوسة', en: 'Zucchini' }, qtyFor4: 2, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, unitPrice: 0.9 },
+      { catalogId: 'eggs', name: { fr: 'Œufs', ar: 'بيض', en: 'Eggs' }, qtyFor4: 2, unit: { fr: 'pcs', ar: 'بيضات', en: 'pcs' }, unitPrice: 0.35 },
+      { catalogId: 'yogurt', name: { fr: 'Yaourt nature', ar: 'زبادي طبيعي', en: 'Plain yogurt' }, qtyFor4: 1, unit: { fr: 'pots', ar: 'علبة', en: 'cup' }, unitPrice: 0.65 },
+      { catalogId: 'parsley', name: { fr: 'Persil frais', ar: 'بقدونس طازج', en: 'Fresh parsley' }, qtyFor4: 1, unit: { fr: 'bouquets', ar: 'حزمة', en: 'bunch' }, unitPrice: 0.8 },
+    ],
+    steps: {
+      fr: ['Râper les courgettes et bien presser pour retirer l’eau.', 'Mélanger avec les œufs, le yaourt et le persil ciselé.', 'Dorer des petites galettes 3 min de chaque côté.'],
+      ar: ['ابشر الكوسة واعصرها جيداً من الماء.', 'اخلطها مع البيض والزبادي والبقدونس.', 'حمر الأقراص 3 دقائق من كل جهة.'],
+      en: ['Grate zucchini and squeeze dry in a clean towel.', 'Fold together with eggs, yogurt, and chopped parsley.', 'Pan-fry small patties 3 minutes per side.'],
+    },
+  },
+  {
+    id: 'r08',
+    category: 'meat',
+    prepMinutes: 12,
+    difficulty: 'easy',
+    title: { fr: 'Salade tiède thon, tomates & citron', ar: 'سلطة التونة والطماطم بالليمون', en: 'Warm Tuna & Tomato Bowl' },
+    description: { fr: 'Déjeuner malin ultra rapide avec ingrédients du quotidien.', ar: 'غداء سريع ومغذٍ بمكونات متوفرة دائماً.', en: 'No-fuss 12-minute bowl with everyday staples.' },
+    ingredients: [
+      { catalogId: 'tuna', name: { fr: 'Thon au naturel', ar: 'تونة طبيعية', en: 'Canned tuna' }, qtyFor4: 2, unit: { fr: 'boîtes', ar: 'علب', en: 'cans' }, unitPrice: 1.8 },
+      { catalogId: 'tomato', name: { fr: 'Tomates', ar: 'طماطم', en: 'Tomatoes' }, qtyFor4: 3, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, unitPrice: 0.65 },
+      { catalogId: 'lemon', name: { fr: 'Citron', ar: 'ليمون', en: 'Lemon' }, qtyFor4: 1, unit: { fr: 'pcs', ar: 'حبة', en: 'pcs' }, unitPrice: 0.55 },
+      { catalogId: 'olive_oil', name: { fr: 'Huile d’olive', ar: 'زيت زيتون', en: 'Olive oil' }, qtyFor4: 2, unit: { fr: 'c. à s.', ar: 'ملاعق', en: 'tbsp' }, unitPrice: 0.25 },
+      { catalogId: 'black_pepper', name: { fr: 'Poivre noir', ar: 'فلفل أسود', en: 'Black pepper' }, qtyFor4: 1, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, unitPrice: 0.1 },
+    ],
+    steps: {
+      fr: ['Égoutter le thon et couper les tomates en dés.', 'Mélanger avec huile d’olive, jus de citron et poivre.', 'Servir immédiatement ou légèrement tiédi.'],
+      ar: ['صفِ التونة وقطع الطماطم إلى مكعبات.', 'اخلط مع زيت الزيتون والليمون والفلفل الأسود.', 'قدّمها مباشرة مع خبز طازج.'],
+      en: ['Drain tuna and dice ripe tomatoes.', 'Toss with olive oil, lemon juice, and black pepper.', 'Serve chilled or gently warmed.'],
+    },
+  },
+  // Rotation batch #2 (8 more distinct recipes for session rotation)
+  {
+    id: 'r09',
+    category: 'meat',
+    prepMinutes: 18,
+    difficulty: 'easy',
+    title: { fr: 'Saumon poêlé gingembre & citron', ar: 'سلمون بالزنجبيل والليمون', en: 'Ginger Lemon Seared Salmon' },
+    description: { fr: 'Filets dorés à la poêle relevés de gingembre frais.', ar: 'شرائح سلمون محمرة بنكهة الزنجبيل والليمون.', en: 'Crisp-skinned salmon fillets brightened with ginger and lemon.' },
+    ingredients: [
+      { catalogId: 'salmon', name: { fr: 'Pavé de saumon', ar: 'فيليه سلمون', en: 'Salmon fillet' }, qtyFor4: 2, unit: { fr: 'portions', ar: 'قطع', en: 'portions' }, unitPrice: 4.2 },
+      { catalogId: 'ginger', name: { fr: 'Gingembre', ar: 'زنجبيل', en: 'Ginger' }, qtyFor4: 1, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, unitPrice: 0.18 },
+      { catalogId: 'lemon', name: { fr: 'Citron', ar: 'ليمون', en: 'Lemon' }, qtyFor4: 1, unit: { fr: 'pcs', ar: 'حبة', en: 'pcs' }, unitPrice: 0.55 },
+      { catalogId: 'butter', name: { fr: 'Beurre', ar: 'زبدة', en: 'Butter' }, qtyFor4: 1, unit: { fr: 'c. à s.', ar: 'ملعقة', en: 'tbsp' }, unitPrice: 0.3 },
+    ],
+    steps: {
+      fr: ['Saisir le saumon côté peau 4 min dans le beurre.', 'Retourner, ajouter le gingembre et arroser de citron.', 'Poursuivre 3 min à feu doux.'],
+      ar: ['شوح السلمون في الزبدة 4 دقائق على جهة الجلد.', 'اقلب القطع وأضف الزنجبيل وعصير الليمون.', 'اتركه 3 دقائق إضافية على نار هادئة.'],
+      en: ['Sear salmon skin-side down in butter for 4 minutes.', 'Flip, add ginger, and squeeze lemon juice over top.', 'Finish 3 minutes on low heat.'],
+    },
+  },
+  {
+    id: 'r10',
+    category: 'vegetables',
+    prepMinutes: 28,
+    difficulty: 'medium',
+    title: { fr: 'Aubergines fondantes tomate & ail', ar: 'باذنجان بالصلصة الحمراء والثوم', en: 'Braised Tomato Garlic Eggplant' },
+    description: { fr: 'Recette méditerranéenne douce et parfumée à l’huile d’olive.', ar: 'وصفة متوسطية غنية بزيت الزيتون والثوم.', en: 'Slow-softened Mediterranean eggplant in garlic tomato sauce.' },
+    ingredients: [
+      { catalogId: 'eggplant', name: { fr: 'Aubergine', ar: 'باذنجان', en: 'Eggplant' }, qtyFor4: 2, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, unitPrice: 1.4 },
+      { catalogId: 'tomato', name: { fr: 'Tomates', ar: 'طماطم', en: 'Tomatoes' }, qtyFor4: 3, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, unitPrice: 0.65 },
+      { catalogId: 'garlic', name: { fr: 'Ail', ar: 'ثوم', en: 'Garlic' }, qtyFor4: 3, unit: { fr: 'gousses', ar: 'فصوص', en: 'cloves' }, unitPrice: 0.15 },
+      { catalogId: 'olive_oil', name: { fr: 'Huile d’olive', ar: 'زيت زيتون', en: 'Olive oil' }, qtyFor4: 2, unit: { fr: 'c. à s.', ar: 'ملاعق', en: 'tbsp' }, unitPrice: 0.25 },
+    ],
+    steps: {
+      fr: ['Couper l’aubergine en rondelles et la dorer dans l’huile.', 'Ajouter ail émincé et tomates en dés.', 'Mijoter à couvert 15 min jusqu’à fondant.'],
+      ar: ['قطع الباذنجان شرائح وشوحه في زيت الزيتون.', 'أضف الثوم المفروم ومكعبات الطماطم.', 'اتركه يطهى مغطى لمدة 15 دقيقة.'],
+      en: ['Slice eggplant and brown in olive oil.', 'Add minced garlic and diced tomatoes.', 'Cover and simmer 15 minutes until silky.'],
+    },
+  },
+  {
+    id: 'r11',
+    category: 'dairy',
+    prepMinutes: 20,
+    difficulty: 'easy',
+    title: { fr: 'Poulet crémeux aux épinards', ar: 'دجاج بالكريمة والسبانخ', en: 'Creamy Spinach Chicken' },
+    description: { fr: 'Sauce onctueuse express qui sublime les restes d’épinards.', ar: 'صلصة كريمية سريعة تستغل السبانخ الطازجة.', en: 'Velvety weeknight skillet finishing up leftover spinach.' },
+    ingredients: [
+      { catalogId: 'chicken', name: { fr: 'Blanc de poulet', ar: 'صدر دجاج', en: 'Chicken breast' }, qtyFor4: 2, unit: { fr: 'portions', ar: 'قطع', en: 'portions' }, unitPrice: 2.6 },
+      { catalogId: 'spinach', name: { fr: 'Épinards frais', ar: 'سبانخ طازجة', en: 'Fresh spinach' }, qtyFor4: 2, unit: { fr: 'poignées', ar: 'حفنة', en: 'handfuls' }, unitPrice: 1.25 },
+      { catalogId: 'cream', name: { fr: 'Crème fraîche', ar: 'كريمة طبخ', en: 'Cooking cream' }, qtyFor4: 2, unit: { fr: 'portions', ar: 'حصص', en: 'portions' }, unitPrice: 0.95 },
+      { catalogId: 'garlic', name: { fr: 'Ail', ar: 'ثوم', en: 'Garlic' }, qtyFor4: 2, unit: { fr: 'gousses', ar: 'فصوص', en: 'cloves' }, unitPrice: 0.15 },
+    ],
+    steps: {
+      fr: ['Dorer le poulet coupé en morceaux.', 'Ajouter l’ail et les épinards jusqu’à ce qu’ils tombent.', 'Verser la crème fraîche et laisser épaissir 4 min.'],
+      ar: ['حمر قطع الدجاج حتى تكتسب لوناً ذهبياً.', 'أضف الثوم والسبانخ وقلبها لدقائق.', 'اسكب الكريمة واتركها تثقل 4 دقائق.'],
+      en: ['Brown bite-sized chicken pieces in a skillet.', 'Add garlic and wilt spinach into the pan.', 'Stir in cream and simmer 4 minutes to thicken.'],
+    },
+  },
+  {
+    id: 'r12',
+    category: 'vegetables',
+    prepMinutes: 25,
+    difficulty: 'easy',
+    title: { fr: 'Carottes rôties paprika & miel', ar: 'جزر مشوي بالبابريكا', en: 'Paprika Roasted Carrots' },
+    description: { fr: 'Accompagnement caramélisé simple et économique.', ar: 'طبق جانبي محمص وسهل التحضير.', en: 'Simple caramelized oven-roasted carrots.' },
+    ingredients: [
+      { catalogId: 'carrot', name: { fr: 'Carottes', ar: 'جزر', en: 'Carrots' }, qtyFor4: 5, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, unitPrice: 0.4 },
+      { catalogId: 'paprika', name: { fr: 'Paprika doux', ar: 'بابريكا حلوة', en: 'Sweet paprika' }, qtyFor4: 1, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, unitPrice: 0.12 },
+      { catalogId: 'olive_oil', name: { fr: 'Huile d’olive', ar: 'زيت زيتون', en: 'Olive oil' }, qtyFor4: 2, unit: { fr: 'c. à s.', ar: 'ملاعق', en: 'tbsp' }, unitPrice: 0.25 },
+      { catalogId: 'yogurt', name: { fr: 'Yaourt nature', ar: 'زبادي طبيعي', en: 'Plain yogurt' }, qtyFor4: 1, unit: { fr: 'pots', ar: 'علبة', en: 'cup' }, unitPrice: 0.65 },
+    ],
+    steps: {
+      fr: ['Enrober les bâtonnets de carottes d’huile et de paprika.', 'Rôtir 20 min jusqu’à bord doré.', 'Servir sur un lit de yaourt frais.'],
+      ar: ['قلب أصابع الجزر مع الزيت والبابريكا.', 'اشوِ الجزر 20 دقيقة حتى يتحمر.', 'قدمه فوق طبقة من الزبادي البارد.'],
+      en: ['Toss carrot batons with olive oil and paprika.', 'Roast 20 minutes until golden at the edges.', 'Serve over cool plain yogurt.'],
+    },
+  },
+  {
+    id: 'r13',
+    category: 'meat',
+    prepMinutes: 22,
+    difficulty: 'easy',
+    title: { fr: 'Poêlée bœuf, poivron & oignon', ar: 'مقلاة اللحم بالفلفل والبصل', en: 'Pepper Beef Stir-Fry' },
+    description: { fr: 'Rapide et relevée, parfaite pour utiliser un poivron entamé.', ar: 'وصفة سريعة ومتبلة باستخدام الفلفل والبصل.', en: 'Savory weeknight skillet using half-used bell peppers.' },
+    ingredients: [
+      { catalogId: 'beef', name: { fr: 'Viande hachée', ar: 'لحم مفروم', en: 'Ground beef' }, qtyFor4: 2, unit: { fr: 'portions', ar: 'حصص', en: 'portions' }, unitPrice: 3.1 },
+      { catalogId: 'bell_pepper', name: { fr: 'Poivron rouge', ar: 'فلفل أحمر', en: 'Bell pepper' }, qtyFor4: 1, unit: { fr: 'pcs', ar: 'حبة', en: 'pcs' }, unitPrice: 1.1 },
+      { catalogId: 'onion', name: { fr: 'Oignons', ar: 'بصل', en: 'Onions' }, qtyFor4: 1, unit: { fr: 'pcs', ar: 'حبة', en: 'pcs' }, unitPrice: 0.45 },
+      { catalogId: 'black_pepper', name: { fr: 'Poivre noir', ar: 'فلفل أسود', en: 'Black pepper' }, qtyFor4: 1, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, unitPrice: 0.1 },
+    ],
+    steps: {
+      fr: ['Saisir la viande hachée 5 min à feu vif.', 'Ajouter poivron et oignon émincés.', 'Assaisonner de poivre noir et poursuivre 8 min.'],
+      ar: ['شوح اللحم المفروم 5 دقائق على نار عالية.', 'أضف الفلفل والبصل المقطعين.', 'تبّل بالفلفل الأسود واطهِ 8 دقائق.'],
+      en: ['Brown ground beef over high heat for 5 minutes.', 'Add sliced bell pepper and onion.', 'Season with black pepper and cook 8 more minutes.'],
+    },
+  },
+  {
+    id: 'r14',
+    category: 'dairy',
+    prepMinutes: 25,
+    difficulty: 'easy',
+    title: { fr: 'Purée maison crémeuse au beurre', ar: 'بطاطس مهروسة بالزبدة والحليب', en: 'Creamy Butter Mashed Potatoes' },
+    description: { fr: 'Classique réconfortant anti-gaspi avec pommes de terre et lait.', ar: 'طبق كلاسيكي ناعم من البطاطس والحليب والزبدة.', en: 'Classic comforting mash from everyday kitchen staples.' },
+    ingredients: [
+      { catalogId: 'potato', name: { fr: 'Pommes de terre', ar: 'بطاطس', en: 'Potatoes' }, qtyFor4: 5, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, unitPrice: 0.45 },
+      { catalogId: 'milk', name: { fr: 'Lait', ar: 'حليب', en: 'Milk' }, qtyFor4: 1, unit: { fr: 'verres', ar: 'كوب', en: 'cup' }, unitPrice: 0.45 },
+      { catalogId: 'butter', name: { fr: 'Beurre', ar: 'زبدة', en: 'Butter' }, qtyFor4: 2, unit: { fr: 'c. à s.', ar: 'ملاعق', en: 'tbsp' }, unitPrice: 0.3 },
+      { catalogId: 'black_pepper', name: { fr: 'Poivre noir', ar: 'فلفل أسود', en: 'Black pepper' }, qtyFor4: 1, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, unitPrice: 0.1 },
+    ],
+    steps: {
+      fr: ['Cuire les pommes de terre pelées 18 min dans l’eau.', 'Égoutter et écraser avec le beurre froid.', 'Détendre avec le lait tiède et poivrer.'],
+      ar: ['اسلق البطاطس المقشرة لمدة 18 دقيقة.', 'صفّها واهرسها مع الزبدة.', 'أضف الحليب الدافئ والفلفل الأسود.'],
+      en: ['Boil peeled potatoes 18 minutes until fork-tender.', 'Drain and mash with butter.', 'Whip in warm milk and finish with black pepper.'],
+    },
+  },
+  {
+    id: 'r15',
+    category: 'spices',
+    prepMinutes: 20,
+    difficulty: 'easy',
+    title: { fr: 'Pois chiches épicés au curcuma & gingembre', ar: 'حمص بالكركم والزنجبيل', en: 'Golden Turmeric Ginger Chickpeas' },
+    description: { fr: 'Un bol chaleureux doré et équilibré prêt en 20 minutes.', ar: 'طبق دافئ وغني بالتوابل جاهز في 20 دقيقة.', en: 'Warm golden spice bowl ready in 20 minutes.' },
+    ingredients: [
+      { catalogId: 'chickpeas', name: { fr: 'Pois chiches', ar: 'حمص مطبوخ', en: 'Chickpeas' }, qtyFor4: 2, unit: { fr: 'portions', ar: 'حصص', en: 'cups' }, unitPrice: 0.95 },
+      { catalogId: 'turmeric', name: { fr: 'Curcuma', ar: 'كركم', en: 'Turmeric' }, qtyFor4: 1, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, unitPrice: 0.15 },
+      { catalogId: 'ginger', name: { fr: 'Gingembre', ar: 'زنجبيل', en: 'Ginger' }, qtyFor4: 1, unit: { fr: 'c. à c.', ar: 'ملعقة صغيرة', en: 'tsp' }, unitPrice: 0.18 },
+      { catalogId: 'tomato', name: { fr: 'Tomates', ar: 'طماطم', en: 'Tomatoes' }, qtyFor4: 2, unit: { fr: 'pcs', ar: 'حبات', en: 'pcs' }, unitPrice: 0.65 },
+      { catalogId: 'onion', name: { fr: 'Oignons', ar: 'بصل', en: 'Onions' }, qtyFor4: 1, unit: { fr: 'pcs', ar: 'حبة', en: 'pcs' }, unitPrice: 0.45 },
+    ],
+    steps: {
+      fr: ['Faire suer l’oignon avec curcuma et gingembre.', 'Ajouter les tomates et les pois chiches égouttés.', 'Laisser mijoter 12 min jusqu’à sauce nappante.'],
+      ar: ['شوح البصل مع الكركم والزنجبيل.', 'أضف الطماطم والحمص المصفى.', 'اتركها تتسبك 12 دقيقة حتى تثقل الصلصة.'],
+      en: ['Soften onion with turmeric and ginger.', 'Stir in diced tomatoes and drained chickpeas.', 'Simmer 12 minutes until richly coated.'],
+    },
+  },
+  {
+    id: 'r16',
+    category: 'dairy',
+    prepMinutes: 16,
+    difficulty: 'easy',
+    title: { fr: 'Œufs cocotte crème, fromage & persil', ar: 'بيض مخبوز بالكريمة والجبن', en: 'Baked Cream & Cheese Eggs' },
+    description: { fr: 'Ultra simple pour finir un fond de crème et du persil frais.', ar: 'وصفة سهلة جداً لاستغلال الكريمة والبقدونس.', en: 'Simple ramekin bake to use up open cream and herbs.' },
+    ingredients: [
+      { catalogId: 'eggs', name: { fr: 'Œufs', ar: 'بيض', en: 'Eggs' }, qtyFor4: 4, unit: { fr: 'pcs', ar: 'بيضات', en: 'pcs' }, unitPrice: 0.35 },
+      { catalogId: 'cream', name: { fr: 'Crème fraîche', ar: 'كريمة طبخ', en: 'Cooking cream' }, qtyFor4: 2, unit: { fr: 'portions', ar: 'حصص', en: 'portions' }, unitPrice: 0.95 },
+      { catalogId: 'cheese', name: { fr: 'Fromage râpé', ar: 'جبن مبشور', en: 'Grated cheese' }, qtyFor4: 1, unit: { fr: 'portions', ar: 'حصة', en: 'portion' }, unitPrice: 0.9 },
+      { catalogId: 'parsley', name: { fr: 'Persil frais', ar: 'بقدونس طازج', en: 'Fresh parsley' }, qtyFor4: 1, unit: { fr: 'bouquets', ar: 'حزمة', en: 'bunch' }, unitPrice: 0.8 },
+    ],
+    steps: {
+      fr: ['Répartir la crème dans des ramequins beurrés.', 'Casser un œuf par ramequin et parsemer de fromage.', 'Cuire 10 à 12 min jusqu’à blanc pris, décorer de persil.'],
+      ar: ['وزع الكريمة في قوالب صغيرة مدهونة.', 'اكسر بيضة في كل قالب ورش الجبن.', 'اخبز 10 إلى 12 دقيقة وزين بالبقدونس.'],
+      en: ['Spoon cream into greased ramekins.', 'Crack an egg into each and sprinkle cheese on top.', 'Bake 10–12 minutes until whites set; garnish with parsley.'],
+    },
+  },
+] as const;

@@ -4,6 +4,7 @@ import {
   Carrot,
   Filter,
   Flame,
+  Heart,
   LayoutGrid,
   List,
   Milk,
@@ -50,6 +51,10 @@ interface TabBCatalogueProps {
   onMergeToShoppingList: (items: ShoppingListItem[]) => number;
   onJumpToTabA: (section: TabASectionId) => void;
   onOpenP2: () => void;
+  favorites: string[];
+  onToggleFavorite: (recipeId: string) => void;
+  initialRecipeId?: string | null;
+  onInitialRecipeConsumed?: () => void;
 }
 
 type SubTabBId = 'section-b1' | 'section-b2' | 'section-b3';
@@ -81,9 +86,19 @@ export function TabBCatalogue({
   onMergeToShoppingList,
   onJumpToTabA,
   onOpenP2,
+  favorites,
+  onToggleFavorite,
+  initialRecipeId,
+  onInitialRecipeConsumed,
 }: TabBCatalogueProps) {
   const b = TAB_B_I18N[lang];
   const catLabels = TAB_A_I18N[lang].categories;
+  const favToggleLabel =
+    lang === 'fr'
+      ? { add: 'Ajouter aux favoris', remove: 'Retirer des favoris' }
+      : lang === 'ar'
+      ? { add: 'إضافة إلى المفضلة', remove: 'إزالة من المفضلة' }
+      : { add: 'Add to favorites', remove: 'Remove from favorites' };
 
   const [activeSubTab, setActiveSubTab] = useState<SubTabBId>('section-b1');
   const [mode, setMode] = useState<CatalogMode>('recipes');
@@ -93,6 +108,17 @@ export function TabBCatalogue({
   const [sortBy, setSortBy] = useState<SortOption>('stock');
   const [layoutMode, setLayoutMode] = useState<LayoutMode>('grid');
   const [selectedRecipeId, setSelectedRecipeId] = useState<string>(STARTER_RECIPES[0].id);
+
+  useEffect(() => {
+    if (!initialRecipeId) return;
+    setSelectedRecipeId(initialRecipeId);
+    setActiveSubTab('section-b3');
+    const timer = window.setTimeout(() => {
+      document.getElementById('section-b3')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      onInitialRecipeConsumed?.();
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [initialRecipeId, onInitialRecipeConsumed]);
 
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [speechNote, setSpeechNote] = useState<string | null>(null);
@@ -644,6 +670,7 @@ export function TabBCatalogue({
             >
               {filteredRecipes.map(({ recipe, match }) => {
                 const isSelected = selectedRecipe?.id === recipe.id;
+                const isFav = favorites.includes(recipe.id);
                 const badgeClass =
                   match.matchPct >= 60
                     ? 'kc-badge-fresh'
@@ -667,9 +694,26 @@ export function TabBCatalogue({
                         <span style={{ color: 'var(--kc-text-muted)' }}>
                           {catLabels[recipe.category]}
                         </span>
-                        <span className={`${badgeClass} rounded-md px-2 py-0.5 text-[11px] font-semibold tabular-nums`}>
-                          {badgeLabel} · {match.matchPct}%
-                        </span>
+                        <div className="flex items-center gap-1.5">
+                          <span className={`${badgeClass} rounded-md px-2 py-0.5 text-[11px] font-semibold tabular-nums`}>
+                            {badgeLabel} · {match.matchPct}%
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => onToggleFavorite(recipe.id)}
+                            aria-pressed={isFav}
+                            title={isFav ? favToggleLabel.remove : favToggleLabel.add}
+                            aria-label={`${isFav ? favToggleLabel.remove : favToggleLabel.add}: ${recipe.title[lang]}`}
+                            className="kc-btn-b2 kc-focus-ring kc-no-print h-8 w-8 shrink-0 p-0"
+                          >
+                            <Heart
+                              className={`h-4 w-4 transition-transform ${
+                                isFav ? 'fill-red-500 text-red-500 scale-105' : ''
+                              }`}
+                              strokeWidth={2.1}
+                            />
+                          </button>
+                        </div>
                       </div>
 
                       <h3 className="kc-title-dominant mt-1.5 text-lg font-bold leading-snug">
@@ -853,6 +897,21 @@ export function TabBCatalogue({
 
           {selectedRecipe && (
             <div className="kc-no-print flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onToggleFavorite(selectedRecipe.id)}
+                aria-pressed={favorites.includes(selectedRecipe.id)}
+                title={favorites.includes(selectedRecipe.id) ? favToggleLabel.remove : favToggleLabel.add}
+                aria-label={`${favorites.includes(selectedRecipe.id) ? favToggleLabel.remove : favToggleLabel.add}: ${selectedRecipe.title[lang]}`}
+                className="kc-btn-b2 kc-focus-ring min-h-[42px] px-3 text-xs"
+              >
+                <Heart
+                  className={`h-4 w-4 ${
+                    favorites.includes(selectedRecipe.id) ? 'fill-red-500 text-red-500' : ''
+                  }`}
+                  strokeWidth={2.1}
+                />
+              </button>
               <button
                 type="button"
                 onClick={() => handleSpeakRecipe(selectedRecipe)}
