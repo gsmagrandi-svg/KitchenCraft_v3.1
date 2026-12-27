@@ -28,12 +28,14 @@ jobs:
 
       - name: Install reproducible build dependencies
         run: |
+          set -euo pipefail
           if [ -f package-lock.json ]; then
             npm ci
           else
-            mkdir -p /tmp/kc_build && cd /tmp/kc_build
-            npm init -y > /dev/null
-            npm install --no-audit --no-fund \
+            rm -rf /tmp/kc_build
+            mkdir -p /tmp/kc_build
+            npm --prefix /tmp/kc_build init -y >/dev/null 2>&1
+            npm --prefix /tmp/kc_build install --no-audit --no-fund \
               react@19.0.1 react-dom@19.0.1 lucide-react@0.546.0 \
               esbuild@0.25.0 tailwindcss@4.1.4 @tailwindcss/cli@4.1.4
           fi
@@ -52,7 +54,7 @@ jobs:
             NODE_PATH_DIR="$PWD/node_modules"
           else
             ESBUILD="/tmp/kc_build/node_modules/.bin/esbuild"
-            NODE_PATH_DIR="$PWD/.pages-build/node_modules"
+            NODE_PATH_DIR="$PWD//tmp/kc_build/node_modules"
           fi
 
           if [ -x "./node_modules/.bin/tailwindcss" ]; then
