@@ -9,7 +9,10 @@ interface SplashScreenProps {
   onEnter: () => void;
 }
 
-const SPLASH_IMAGE_SRC = './assets/splash-bg.jpeg';
+const SPLASH_IMAGE_SRC = './assets/splash-bg.png';
+const DECOR_IMAGE_SRC = './assets/decor-bg.jpg';
+// Empty pixel: phones never download the decor
+const EMPTY_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 const HOTSPOTS: ReadonlyArray<{ code: LangCode; className: string; aria: string }> = [
   { code: 'fr', className: 'flag-hotspot fr', aria: 'Français — Thème Caméléon' },
@@ -85,7 +88,12 @@ export function SplashScreen({ lang, autoLaunch, onEnter }: SplashScreenProps) {
       aria-label="KitchenCraft_v3.1"
       dir="ltr"
     >
-      {/* Side bands on tablet and desktop remain strictly EMPTY (kraft gradient only) */}
+      {/* Decor behind the splash, tablet and desktop only (kraft gradient as fallback) */}
+      <picture className="splash-decor" aria-hidden="true">
+        <source media="(min-width: 768px)" srcSet={DECOR_IMAGE_SRC} />
+        <img src={EMPTY_PIXEL} alt="" draggable={false} />
+      </picture>
+
       <div className="hero-bag-wrapper">
         <img
           src={SPLASH_IMAGE_SRC}
