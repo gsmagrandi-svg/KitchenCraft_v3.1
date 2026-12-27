@@ -1,0 +1,55 @@
+.flag-hotspot {
+  position: absolute;
+  top: 37.5%;
+  transform: translate(-50%, -50%);
+  width: 7.8%;
+  box-sizing: border-box;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+}
+
+.flag-hotspot.fr { left: 20.2%; }
+.flag-hotspot.ar { left: 29.3%; }
+.flag-hotspot.uk { left: 38.9%; }
+
+.flag-hotspot:hover,
+.flag-hotspot:focus-visible,
+.flag-hotspot:active {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.flag-hover-label {
+  position: absolute;
+  top: 41.6%;
+  left: 29.3%;
+  transform: translate(-50%, -2px);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(61, 46, 30, 0.88);
+  color: #f6e7c8;
+  border: 1px solid rgba(217, 164, 65, 0.7);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 12;
+}
+
+.flag-hover-label.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

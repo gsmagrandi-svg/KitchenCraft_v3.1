@@ -1,0 +1,7 @@
+_backups/
+_handoff/
+_qa_proofs/
+node_modules/
+.env
+*.log
+*.zip

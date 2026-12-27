@@ -1,0 +1,52 @@
+# DESIGN_LOCK_RULES (FR_AR_EN)
+
+================================================================================
+[FR] FRANCAIS — REGLE DE VERROUILLAGE ARCHITECTURE & UI (KitchenCraft_v3.1)
+================================================================================
+- Racine locale de reference : D:\KitchenCraft_v3.1\
+- Stockage : window.KCStorage obligatoire (0 localStorage / sessionStorage direct).
+- Langues et palettes :
+  * FR : Cameleon (LTR)
+  * AR : Noi (RTL strict, chiffres latins 0-9 numberingSystem: 'latn', calendrier gregorien ca-gregory)
+  * EN : Just Peachy (LTR)
+- Devises : 13 devises (EUR par defaut, sans conversion automatique).
+- Texture Master_Style.jpg : reservee aux cadres, bordures, headers, badges et sidebar (jamais en fond plein d'inputs, tableaux ou graphiques).
+- Navigation : zero code technique visible (A.1-F.3, P.2, P.4, P.5 masques) ; libelle "Ingredients manquants".
+- Audio verrouille (app/pwa/assets/sounds/) : prep.mp3, oven.mp3, done.mp3, Minuterie.mp3 (Lancer), Reset.mp3 (Arret / Reinitialiser), Minuterie_finale.mp3 (fin).
+- TTS : "Read" en EN ; "استماع" synchrone en AR avec Stop strict au 2e clic sans relance.
+- Cartes et modales : conteneur max-h-[90dvh], zone interne overflow-y-auto, pied d'action fixe.
+- QA obligatoire : 375x667 (Mobile), 768x1024 (Tablette), 1440x900 (Desktop).
+
+================================================================================
+[AR] العربية — قواعد قفل التصميم والهندسة (KitchenCraft_v3.1)
+================================================================================
+- المسار المرجعي المحلي: D:\KitchenCraft_v3.1\
+- التخزين: عبر window.KCStorage حصرا (0 استخدام مباشر لـ localStorage أو sessionStorage).
+- اللغات ولوحات الألوان:
+  * FR: Caméléon (من اليسار إلى اليمين LTR)
+  * AR: Noi (من اليمين إلى اليسار RTL صارم، أرقام لاتينية 0-9 numberingSystem: 'latn'، تقويم ميلادي ca-gregory)
+  * EN: Just Peachy (من اليسار إلى اليمين LTR)
+- العملات: 13 عملة (اليورو EUR افتراضيا دون تحويل تلقائي).
+- نسيج Master_Style.jpg: محصور في الإطارات والحواف والترويسات والشارات والشريط الجانبي فقط.
+- التنقل: إخفاء كامل للرموز التقنية الظاهرة (A.1-F.3، P.2، P.4، P.5)؛ التسمية: "المكونات الناقصة".
+- الملفات الصوتية المعتمدة (app/pwa/assets/sounds/): prep.mp3، oven.mp3، done.mp3، Minuterie.mp3، Reset.mp3، Minuterie_finale.mp3.
+- القراءة الصوتية: "Read" في الإنجليزية؛ زر "استماع" متزامن في العربية مع إيقاف صارم عند النقر الثاني دون إعادة تشغيل.
+- البطاقات والنوافذ: حاوية max-h-[90dvh] مع تمرير داخلي overflow-y-auto وتذييل ثابت.
+- فحص الجودة الإلزامي: 375x667 (هاتف)، 768x1024 (جهاز لوحي)، 1440x900 (سطح المكتب).
+
+================================================================================
+[EN] ENGLISH — DESIGN_LOCK & ARCHITECTURE RULES (KitchenCraft_v3.1)
+================================================================================
+- Local reference root: D:\KitchenCraft_v3.1\
+- Storage: window.KCStorage only (0 direct localStorage / sessionStorage calls).
+- Languages & palettes:
+  * FR: Cameleon (LTR)
+  * AR: Noi (strict RTL, Latin digits 0-9 numberingSystem: 'latn', Gregorian calendar ca-gregory)
+  * EN: Just Peachy (LTR)
+- Currencies: 13 currencies (EUR default, no automatic conversion).
+- Master_Style.jpg texture: restricted to frames, borders, headers, badges, and sidebar (never full-bleed behind inputs, tables, or charts).
+- Navigation: zero visible technical codes (A.1-F.3, P.2, P.4, P.5 hidden); label "Missing ingredients".
+- Locked audio (app/pwa/assets/sounds/): prep.mp3, oven.mp3, done.mp3, Minuterie.mp3 (Start), Reset.mp3 (Stop / Reset), Minuterie_finale.mp3 (finish).
+- TTS: "Read" in EN; synchronous "استماع" in AR with strict Stop on 2nd click without replay.
+- Cards & modals: max-h-[90dvh] container, overflow-y-auto body, pinned footer.
+- Mandatory QA: 375x667 (Mobile), 768x1024 (Tablet), 1440x900 (Desktop).

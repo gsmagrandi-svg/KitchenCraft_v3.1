@@ -1,0 +1,783 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   KITCHENCRAFT_v3.1 — SURGICAL STYLE & MASTER PALETTES
+   - FR: Caméléon (LTR)     — Ice Mist, Steel Blue #6684A8, Lavender #A897B3, Terracotta #CC5633, Deep Slate #2D3F54
+   - AR: Noi (RTL Auto)     — Lilac Mist, Smoky Plum #6F5A6D, Pistachio #C7D89C, Forest Sage #5F7B58, Deep Aubergine #352936
+   - EN: Just Peachy (LTR)  — Peach #F5DEC5, Berry Rose #CB6364, Oat #C9B9AC, Sage #97AC7E, Deep Cocoa #3B2927
+   Titles & subtitles ALWAYS use --kc-text (dominant deep ink), NEVER pale tints.
+   ========================================================================== */
+
+:root,
+html[data-theme='just-peachy'] {
+  --kc-bg: #f8ebde;
+  --kc-surface: #f5dec5;
+  --kc-surface-raised: #fdf6ee;
+  --kc-surface-inset: #ecdbc9;
+  --kc-rail: #e9d9c8;
+  --kc-band: #cb6364;
+  --kc-band-ink: #fdf5eb;
+  --kc-sage: #97ac7e;
+  --kc-border: rgba(59, 41, 39, 0.14);
+  --kc-border-strong: rgba(59, 41, 39, 0.24);
+  --kc-text: #3b2927;
+  --kc-text-muted: #5f4540;
+  --kc-accent: #c85f5e;
+  --kc-accent-top: #dc7b77;
+  --kc-accent-bottom: #a64647;
+  --kc-accent-secondary: #d88363;
+  --kc-accent-hover: #b25052;
+  --kc-accent-soft: rgba(203, 99, 100, 0.14);
+  --kc-accent-ink: #fffaf5;
+  --kc-danger: #9c383b;
+  --kc-danger-top: #b84a4d;
+  --kc-danger-bottom: #7c282b;
+  --kc-b2-top: #faf1e7;
+  --kc-b2-bottom: #e8d8c5;
+  --kc-b2-lip: #b59c85;
+  --kc-craft-stitch: rgba(139, 98, 72, 0.34);
+  --kc-craft-thread: rgba(59, 41, 39, 0.045);
+  --kc-shadow-light: rgba(255, 250, 245, 0.88);
+  --kc-shadow-dark: rgba(110, 72, 62, 0.16);
+  --kc-shadow-raised: 6px 6px 16px var(--kc-shadow-dark), -6px -6px 16px var(--kc-shadow-light);
+  --kc-shadow-soft: 3px 3px 9px var(--kc-shadow-dark), -3px -3px 9px var(--kc-shadow-light);
+  --kc-shadow-inset: inset 2px 2px 5px rgba(110, 72, 62, 0.14), inset -2px -2px 5px rgba(255, 250, 245, 0.84);
+  --kc-recipe-stack: #dfd0bf;
+  --kc-recipe-accent-tint: rgba(203, 99, 100, 0.1);
+  --kc-font-display: 'Fraunces', Georgia, serif;
+  --kc-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+html[data-theme='cameleon'] {
+  --kc-bg: #eef2f6;
+  --kc-surface: #e3e9f0;
+  --kc-surface-raised: #f8fafc;
+  --kc-surface-inset: #dde5ee;
+  --kc-rail: #d8e1ec;
+  --kc-band: #6684a8;
+  --kc-band-ink: #f4f7fa;
+  --kc-sage: #76b8d6;
+  --kc-border: rgba(45, 63, 84, 0.15);
+  --kc-border-strong: rgba(45, 63, 84, 0.28);
+  --kc-text: #27374b;
+  --kc-text-muted: #4b5d73;
+  --kc-accent: #c95834;
+  --kc-accent-top: #df6f4a;
+  --kc-accent-bottom: #a54020;
+  --kc-accent-secondary: #6684a8;
+  --kc-accent-hover: #ae4726;
+  --kc-accent-soft: rgba(102, 132, 168, 0.16);
+  --kc-accent-ink: #fffaf7;
+  --kc-danger: #9f362d;
+  --kc-danger-top: #ba4a40;
+  --kc-danger-bottom: #7d251d;
+  --kc-b2-top: #f7f9fb;
+  --kc-b2-bottom: #dce3ec;
+  --kc-b2-lip: #96a7bc;
+  --kc-craft-stitch: rgba(102, 132, 168, 0.42);
+  --kc-craft-thread: rgba(45, 63, 84, 0.045);
+  --kc-shadow-light: rgba(255, 255, 255, 0.92);
+  --kc-shadow-dark: rgba(45, 63, 84, 0.14);
+  --kc-shadow-raised: 6px 6px 16px var(--kc-shadow-dark), -6px -6px 16px var(--kc-shadow-light);
+  --kc-shadow-soft: 3px 3px 9px var(--kc-shadow-dark), -3px -3px 9px var(--kc-shadow-light);
+  --kc-shadow-inset: inset 2px 2px 5px rgba(45, 63, 84, 0.13), inset -2px -2px 5px rgba(255, 255, 255, 0.86);
+  --kc-recipe-stack: #cfd8e3;
+  --kc-recipe-accent-tint: rgba(168, 151, 179, 0.16);
+  --kc-font-display: 'Fraunces', Georgia, serif;
+  --kc-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+html[data-theme='noi'] {
+  --kc-bg: #ebe6ee;
+  --kc-surface: #dfd8e3;
+  --kc-surface-raised: #f7f4f8;
+  --kc-surface-inset: #dad1df;
+  --kc-rail: #d3c9d8;
+  --kc-band: #6f5a6d;
+  --kc-band-ink: #f4eff6;
+  --kc-sage: #5f7b58;
+  --kc-border: rgba(53, 41, 54, 0.15);
+  --kc-border-strong: rgba(53, 41, 54, 0.28);
+  --kc-text: #352936;
+  --kc-text-muted: #5b495d;
+  --kc-accent: #5f7b58;
+  --kc-accent-top: #73926b;
+  --kc-accent-bottom: #475f41;
+  --kc-accent-secondary: #b3788d;
+  --kc-accent-hover: #4e6748;
+  --kc-accent-soft: rgba(199, 216, 156, 0.34);
+  --kc-accent-ink: #f8fbf6;
+  --kc-danger: #8e4259;
+  --kc-danger-top: #aa556e;
+  --kc-danger-bottom: #6d2f42;
+  --kc-b2-top: #f7f3f8;
+  --kc-b2-bottom: #dcd3e1;
+  --kc-b2-lip: #96839a;
+  --kc-craft-stitch: rgba(111, 90, 109, 0.38);
+  --kc-craft-thread: rgba(53, 41, 54, 0.045);
+  --kc-shadow-light: rgba(255, 253, 255, 0.9);
+  --kc-shadow-dark: rgba(53, 41, 54, 0.15);
+  --kc-shadow-raised: 6px 6px 16px var(--kc-shadow-dark), -6px -6px 16px var(--kc-shadow-light);
+  --kc-shadow-soft: 3px 3px 9px var(--kc-shadow-dark), -3px -3px 9px var(--kc-shadow-light);
+  --kc-shadow-inset: inset 2px 2px 5px rgba(53, 41, 54, 0.14), inset -2px -2px 5px rgba(255, 253, 255, 0.82);
+  --kc-recipe-stack: #cbc0d1;
+  --kc-recipe-accent-tint: rgba(199, 216, 156, 0.24);
+  --kc-font-display: 'Cairo', 'Fraunces', serif;
+  --kc-font-body: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* STRICT ANTI-DRIFT RULE: Full-page background stays completely flat & clean (NO texture) */
+body {
+  background-color: var(--kc-bg);
+  color: var(--kc-text);
+  font-family: var(--kc-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+/* Inputs & selects strictly clean & untextured */
+input,
+select,
+textarea {
+  background-image: none !important;
+}
+
+.kc-font-display {
+  font-family: var(--kc-font-display);
+}
+
+/* Dominant dark headings guaranteed on all palettes */
+.kc-title-dominant {
+  color: var(--kc-text);
+  font-family: var(--kc-font-display);
+}
+
+.kc-subtitle-dominant {
+  color: var(--kc-text-muted);
+}
+
+/* Clean flat interior surfaces (NO craft texture inside body/content cards) */
+.kc-surface-raised {
+  background-color: var(--kc-surface-raised);
+  box-shadow: var(--kc-shadow-raised);
+  border: 1px solid var(--kc-border);
+}
+
+.kc-surface-soft {
+  background-color: var(--kc-surface-raised);
+  box-shadow: var(--kc-shadow-soft);
+  border: 1px solid var(--kc-border);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+.kc-surface-inset {
+  background-color: var(--kc-surface-inset);
+  box-shadow: var(--kc-shadow-inset);
+}
+
+.kc-surface-band {
+  background-color: var(--kc-band);
+  color: var(--kc-band-ink);
+  box-shadow: var(--kc-shadow-soft);
+}
+
+/* ==========================================================================
+   MASTER_STYLE.JPG — STRICTLY BOUNDED CRAFT TEXTURE
+   ONLY for: Headers, Sidebar Rail, Badges, Outer Frames, Borders & Header Decor.
+   NEVER for: body backgrounds, inputs, selects, dense text, or tables.
+   ========================================================================== */
+
+.kc-craft-rail {
+  background-color: var(--kc-rail);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      var(--kc-craft-thread) 0px,
+      var(--kc-craft-thread) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      var(--kc-craft-thread) 0px,
+      var(--kc-craft-thread) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+  border-inline-end: 1px solid var(--kc-border-strong);
+  box-shadow: 4px 0 18px var(--kc-shadow-dark);
+}
+
+html[dir='rtl'] .kc-craft-rail {
+  box-shadow: -4px 0 18px var(--kc-shadow-dark);
+}
+
+.kc-craft-header-strip {
+  background-color: var(--kc-surface);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--kc-craft-thread) 0px,
+      var(--kc-craft-thread) 1px,
+      transparent 1px,
+      transparent 9px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--kc-craft-thread) 0px,
+      var(--kc-craft-thread) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  border-bottom: 1.5px dashed var(--kc-craft-stitch);
+}
+
+.kc-craft-frame {
+  border: 1.5px solid var(--kc-border-strong);
+  box-shadow: var(--kc-shadow-raised);
+  background-color: var(--kc-surface-raised);
+  overflow: hidden;
+}
+
+.kc-craft-badge {
+  background-color: var(--kc-surface);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      var(--kc-craft-thread) 0px,
+      var(--kc-craft-thread) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  border: 1px dashed var(--kc-craft-stitch);
+  box-shadow: 0 1px 2px var(--kc-shadow-dark);
+  color: var(--kc-text);
+}
+
+/* S2–S5 inspired clay framed icon tiles (strictly for headers & category badges) */
+.kc-clay-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(155deg, var(--kc-b2-top), var(--kc-b2-bottom));
+  border: 1px solid var(--kc-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 2px 0 var(--kc-b2-lip),
+    0 5px 10px var(--kc-shadow-dark);
+  color: var(--kc-accent);
+  flex-shrink: 0;
+}
+
+/* Header & Mobile Bar */
+.kc-header-bar {
+  background-color: var(--kc-surface);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--kc-craft-thread) 0px,
+    var(--kc-craft-thread) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+  border-bottom: 1.5px solid var(--kc-border-strong);
+  box-shadow: 0 3px 12px var(--kc-shadow-dark);
+}
+
+.kc-bottom-bar {
+  background-color: var(--kc-surface);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--kc-craft-thread) 0px,
+    var(--kc-craft-thread) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+  border-top: 1.5px solid var(--kc-border-strong);
+  box-shadow: 0 -3px 14px var(--kc-shadow-dark);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ==========================================================================
+   B2.JPG — TACTILE COFFEE-KRAFT BEVELED BUTTONS
+   States: default, hover, pressed/active, disabled, focus-visible (RTL-safe)
+   ========================================================================== */
+
+.kc-btn-b2,
+.kc-btn-b2-primary,
+.kc-btn-b2-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 10px;
+  font-family: var(--kc-font-body);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: transform 0.1s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.kc-btn-b2 {
+  background: linear-gradient(180deg, var(--kc-b2-top) 0%, var(--kc-b2-bottom) 100%);
+  color: var(--kc-text);
+  border: 1px solid var(--kc-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 2px 0 var(--kc-b2-lip),
+    0 4px 8px var(--kc-shadow-dark);
+}
+
+.kc-btn-b2:hover:not(:disabled) {
+  filter: brightness(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 0 var(--kc-b2-lip),
+    0 6px 12px var(--kc-shadow-dark);
+}
+
+.kc-btn-b2:active:not(:disabled),
+.kc-btn-b2[aria-pressed='true'] {
+  transform: translateY(1.5px);
+  background: linear-gradient(180deg, var(--kc-b2-bottom) 0%, var(--kc-b2-top) 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.14),
+    0 0 0 var(--kc-b2-lip);
+}
+
+.kc-btn-b2-primary {
+  background: linear-gradient(180deg, var(--kc-accent-top) 0%, var(--kc-accent) 55%, var(--kc-accent-bottom) 100%);
+  color: var(--kc-accent-ink);
+  border: 1px solid rgba(0, 0, 0, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 2px 0 rgba(0, 0, 0, 0.28),
+    0 5px 10px var(--kc-shadow-dark);
+}
+
+.kc-btn-b2-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 2px 0 rgba(0, 0, 0, 0.3),
+    0 6px 14px var(--kc-shadow-dark);
+}
+
+.kc-btn-b2-primary:active:not(:disabled) {
+  transform: translateY(1.5px);
+  filter: brightness(0.96);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.28),
+    0 0 0 rgba(0, 0, 0, 0.2);
+}
+
+.kc-btn-b2-danger {
+  background: linear-gradient(180deg, var(--kc-danger-top) 0%, var(--kc-danger) 55%, var(--kc-danger-bottom) 100%);
+  color: #fff8f6;
+  border: 1px solid rgba(0, 0, 0, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 0 rgba(0, 0, 0, 0.28),
+    0 4px 8px var(--kc-shadow-dark);
+}
+
+.kc-btn-b2-danger:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.kc-btn-b2-danger:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.kc-btn-b2:disabled,
+.kc-btn-b2-primary:disabled,
+.kc-btn-b2-danger:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+  filter: grayscale(0.2);
+  transform: none;
+}
+
+/* ==========================================================================
+   S1_1.JPG & S1.JPG — TACTILE STITCHED TAG SUB-TABS (RTL-SAFE)
+   ========================================================================== */
+
+.kc-subtab-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+  scrollbar-width: none;
+}
+
+.kc-subtab-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.kc-subtab-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding-inline-start: 14px;
+  padding-inline-end: 24px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, var(--kc-b2-top) 0%, var(--kc-b2-bottom) 100%);
+  color: var(--kc-text);
+  border: 1px solid var(--kc-border-strong);
+  box-shadow:
+    inset 0 0 0 2px var(--kc-surface-raised),
+    inset 0 0 0 3px var(--kc-craft-stitch),
+    0 2px 0 var(--kc-b2-lip),
+    0 4px 8px var(--kc-shadow-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+/* Woven tag eyelet dot (flips naturally in RTL via inline-end) */
+.kc-subtab-tag::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 9px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background-color: var(--kc-bg);
+  border: 1px solid var(--kc-border-strong);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.22);
+}
+
+.kc-subtab-tag:hover {
+  transform: translateY(-1px);
+}
+
+.kc-subtab-tag:active {
+  transform: translateY(1px);
+}
+
+.kc-subtab-tag.is-active {
+  background: linear-gradient(180deg, var(--kc-accent-top) 0%, var(--kc-accent) 100%);
+  color: var(--kc-accent-ink);
+  border-color: rgba(0, 0, 0, 0.24);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.18),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.42),
+    0 2px 0 rgba(0, 0, 0, 0.28),
+    0 5px 12px var(--kc-shadow-dark);
+}
+
+.kc-subtab-tag.is-active::after {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+.kc-subtab-tag.is-p2 {
+  background: var(--kc-band);
+  color: var(--kc-band-ink);
+  border-color: rgba(0, 0, 0, 0.2);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.35),
+    0 2px 0 rgba(0, 0, 0, 0.24),
+    0 4px 10px var(--kc-shadow-dark);
+}
+
+.kc-subtab-tag.is-p2::after {
+  background-color: var(--kc-band-ink);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   RECETTES.JPG — STACKED TACTILE RECIPE CARDS (NO Impact/Risk/Effort)
+   ========================================================================== */
+
+.kc-recipe-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--kc-surface-raised);
+  border: 1.5px solid var(--kc-border-strong);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow:
+    0 4px 0 var(--kc-recipe-stack),
+    0 5px 0 var(--kc-border-strong),
+    0 10px 18px var(--kc-shadow-dark);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.kc-recipe-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 var(--kc-recipe-stack),
+    0 7px 0 var(--kc-border-strong),
+    0 14px 22px var(--kc-shadow-dark);
+}
+
+.kc-metric-tile {
+  border-radius: 10px;
+  padding: 8px 6px;
+  text-align: center;
+  background-color: var(--kc-surface);
+  border: 1px solid var(--kc-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.kc-metric-tile.is-highlight {
+  background-color: var(--kc-recipe-accent-tint);
+  border-color: var(--kc-border-strong);
+}
+
+.kc-focus-ring:focus-visible {
+  outline: 2.5px solid var(--kc-accent);
+  outline-offset: 2px;
+}
+
+/* Semantic freshness badges (always paired with explicit text label) */
+.kc-badge-fresh {
+  background-color: rgba(95, 123, 88, 0.18);
+  color: #2c4a26;
+  border: 1px solid rgba(95, 123, 88, 0.36);
+}
+
+.kc-badge-soon {
+  background-color: rgba(217, 138, 25, 0.18);
+  color: #704104;
+  border: 1px solid rgba(217, 138, 25, 0.4);
+}
+
+.kc-badge-expired {
+  background-color: rgba(176, 62, 65, 0.16);
+  color: #721c20;
+  border: 1px solid rgba(176, 62, 65, 0.36);
+}
+
+/* ==========================================================================
+   LOCKED SPLASH SCREEN — 9:16 UNCROPPED KRAFT BAG & ZERO-HALO HOTSPOTS
+   Do NOT modify geometry, gradient, or invisible zero-halo hotspot behavior.
+   ========================================================================== */
+
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #c9a876, #a8895c);
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.splash-overlay.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-bag-wrapper {
+  position: relative;
+  display: inline-block;
+  max-height: 100vh;
+  max-height: 100dvh;
+  line-height: 0;
+}
+
+.hero-bag-img {
+  display: block;
+  max-height: 100vh;
+  max-height: 100dvh;
+  max-width: 100vw;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.flag-hotspot {
+  position: absolute;
+  top: 37.5%;
+  transform: translate(-50%, -50%);
+  width: 7.8%;
+  box-sizing: border-box;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flag-hotspot.fr {
+  left: 20.2%;
+}
+
+.flag-hotspot.ar {
+  left: 29.3%;
+}
+
+.flag-hotspot.uk {
+  left: 38.9%;
+}
+
+.flag-hotspot:hover,
+.flag-hotspot:focus,
+.flag-hotspot:focus-visible,
+.flag-hotspot:active {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.flag-hover-label {
+  position: absolute;
+  top: 41.6%;
+  left: 29.3%;
+  transform: translate(-50%, -2px);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(61, 46, 30, 0.88);
+  color: #f6e7c8;
+  border: 1px solid rgba(217, 164, 65, 0.7);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 12;
+  font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+}
+
+.flag-hover-label.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.splash-toast {
+  position: absolute;
+  bottom: 4.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(61, 46, 30, 0.88);
+  color: #f6e7c8;
+  border: 1px solid rgba(217, 164, 65, 0.65);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 14;
+  font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+}
+
+.splash-enter-btn {
+  position: absolute;
+  bottom: 4.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(61, 46, 30, 0.9);
+  color: #f6e7c8;
+  border: 1px solid rgba(217, 164, 65, 0.78);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 14;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+  font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+}
+
+.splash-enter-btn:hover {
+  background: rgba(45, 32, 18, 0.96);
+  transform: translateX(-50%) translateY(-1px);
+}
+
+.splash-enter-btn:focus-visible {
+  outline: 2px solid #f6e7c8;
+  outline-offset: 2px;
+}
+
+@media print {
+  .kc-header-bar,
+  .kc-bottom-bar,
+  .kc-craft-rail,
+  .kc-no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .kc-surface-raised,
+  .kc-surface-soft,
+  .kc-surface-inset,
+  .kc-surface-band,
+  .kc-craft-frame,
+  .kc-recipe-card {
+    box-shadow: none !important;
+    border: 1px solid #d4cfc7 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-overlay,
+  .flag-hover-label,
+  .splash-enter-btn,
+  .kc-btn-b2,
+  .kc-btn-b2-primary,
+  .kc-btn-b2-danger,
+  .kc-subtab-tag,
+  .kc-recipe-card,
+  body {
+    transition: none;
+  }
+}

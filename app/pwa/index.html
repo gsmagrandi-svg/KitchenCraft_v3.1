@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="just-peachy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>KitchenCraft_v3.1</title>
+    <meta
+      name="description"
+      content="Trilingual (FR / AR / EN) Neo-Tactile Soft UI PWA culinary assistant — Phase 1 Shell Global & Accueil."
+    />
+    <meta property="og:title" content="KitchenCraft_v3.1" />
+    <meta
+      property="og:description"
+      content="Trilingual (FR / AR / EN) Neo-Tactile Soft UI PWA culinary assistant — Phase 1 Shell Global & Accueil."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#c9a876" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="KitchenCraft" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var memoryStore = {};
+        var hasLS = false;
+        try {
+          var probe = '__kc_probe__';
+          window.localStorage.setItem(probe, '1');
+          window.localStorage.removeItem(probe);
+          hasLS = true;
+        } catch (_e) {
+          hasLS = false;
+        }
+
+        window.KCStorage = window.KCStorage || {
+          get: function (key) {
+            if (!key) return null;
+            if (hasLS) {
+              try {
+                return window.localStorage.getItem(key);
+              } catch (_e) {
+                return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+              }
+            }
+            return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+          },
+          set: function (key, value) {
+            if (!key) return;
+            var strVal = String(value);
+            memoryStore[key] = strVal;
+            if (hasLS) {
+              try {
+                window.localStorage.setItem(key, strVal);
+              } catch (_e) {
+                // fallback already updated
+              }
+            }
+          },
+          remove: function (key) {
+            if (!key) return;
+            delete memoryStore[key];
+            if (hasLS) {
+              try {
+                window.localStorage.removeItem(key);
+              } catch (_e) {
+                // ignore
+              }
+            }
+          },
+          clear: function () {
+            var keysToRemove = [];
+            if (hasLS) {
+              try {
+                for (var i = 0; i < window.localStorage.length; i++) {
+                  var k = window.localStorage.key(i);
+                  if (k && k.indexOf('kc_') === 0) keysToRemove.push(k);
+                }
+                for (var j = 0; j < keysToRemove.length; j++) {
+                  window.localStorage.removeItem(keysToRemove[j]);
+                }
+              } catch (_e) {
+                // ignore
+              }
+            }
+            Object.keys(memoryStore).forEach(function (k) {
+              if (k.indexOf('kc_') === 0) delete memoryStore[k];
+            });
+          },
+          keys: function () {
+            var out = {};
+            if (hasLS) {
+              try {
+                for (var i = 0; i < window.localStorage.length; i++) {
+                  var k = window.localStorage.key(i);
+                  if (k && k.indexOf('kc_') === 0) out[k] = true;
+                }
+              } catch (_e) {
+                // ignore
+              }
+            }
+            Object.keys(memoryStore).forEach(function (k) {
+              if (k.indexOf('kc_') === 0) out[k] = true;
+            });
+            return Object.keys(out);
+          },
+        };
+
+        // Pre-apply language, dir, and theme to prevent flash
+        var supported = { fr: 'cameleon', ar: 'noi', en: 'just-peachy' };
+        var params = new URLSearchParams(window.location.search);
+        var qLang = (params.get('lang') || '').toLowerCase().slice(0, 2);
+        var sLang = (window.KCStorage.get('kc_lang') || '').toLowerCase().slice(0, 2);
+        var nLang = ((navigator.language || 'en').toLowerCase()).slice(0, 2);
+        var lang = supported[qLang] ? qLang : supported[sLang] ? sLang : supported[nLang] ? nLang : 'en';
+        if (supported[qLang]) {
+          window.KCStorage.set('kc_lang', lang);
+        }
+        var root = document.documentElement;
+        root.setAttribute('lang', lang);
+        root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        root.setAttribute('data-theme', supported[lang]);
+
+        // Dynamic inline Blob-URL PWA manifest (no broken static manifest link)
+        try {
+          var origin = window.location.origin || '';
+          var svgIcon =
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+            '<defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#c9a876"/><stop offset="100%" stop-color="#a8895c"/>' +
+            '</linearGradient></defs>' +
+            '<rect width="512" height="512" rx="108" fill="url(#k)"/>' +
+            '<g transform="translate(116,86)" fill="none" stroke="#3d2e1e" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M88 92 V42 C88 18 192 18 192 42 V92"/>' +
+            '<rect x="20" y="92" width="240" height="248" rx="28" fill="#f6e7c8" stroke="#3d2e1e" stroke-width="20"/>' +
+            '<path d="M76 218 C76 172 204 172 204 218" stroke="#b4692e" stroke-width="18"/>' +
+            '<line x1="60" y1="218" x2="220" y2="218" stroke="#3d2e1e" stroke-width="18"/>' +
+            '<circle cx="140" cy="170" r="14" fill="#d9a441" stroke="none"/>' +
+            '<line x1="88" y1="276" x2="192" y2="276" stroke="#b4692e" stroke-width="14"/>' +
+            '</g></svg>';
+          var iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+          var manifest = {
+            id: origin + '/',
+            name: 'KitchenCraft_v3.1',
+            short_name: 'KitchenCraft',
+            description: 'Trilingual (FR / AR / EN) anti-waste culinary assistant and meal planner.',
+            lang: lang,
+            dir: lang === 'ar' ? 'rtl' : 'ltr',
+            start_url: origin + '/index.html',
+            scope: origin + '/',
+            display: 'standalone',
+            background_color: '#c9a876',
+            theme_color: '#c9a876',
+            icons: [
+              { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
+              { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' },
+              { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'maskable' },
+            ],
+          };
+          var blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+          var manifestUrl = URL.createObjectURL(blob);
+          var link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = manifestUrl;
+          document.head.appendChild(link);
+        } catch (_e) {
+          // Skip dynamic manifest gracefully if Blob URL is blocked
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
