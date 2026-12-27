@@ -33,6 +33,8 @@ import { ShellHeader } from './components/ShellHeader';
 import { HandsFreeModal } from './components/HandsFreeModal';
 import { HandsFreePage } from './components/HandsFreePage';
 import { LaunchSplash } from './components/LaunchSplash';
+import { Mascot } from './components/Mascot';
+import { AdminPage } from './components/AdminPage';
 import { FavoritesModal } from './components/FavoritesModal';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { TabAFrigo } from './components/tabA/TabAFrigo';
@@ -47,7 +49,7 @@ import { ImpactPlaceholder } from './components/ImpactPlaceholder';
 import { SettingsView } from './components/SettingsView';
 import { OfflineBanner } from './components/OfflineBanner';
 
-export default function App() {
+function Shell() {
   const [lang, setLang] = useState<LangCode>(() => resolveInitialLanguage());
   const [currency, setCurrency] = useState<CurrencyCode>(() => getSavedCurrency());
   const [soundEnabled, setSoundEnabledState] = useState<boolean>(() => isSoundEnabled());
@@ -314,6 +316,7 @@ export default function App() {
         />
 
         <main className="flex-1 pt-14 pb-20 lg:pb-10">
+          <Mascot lang={lang} route={activeRoute} />
           {activeRoute === 'A' ? (
             <TabAFrigo
               lang={lang}
@@ -454,4 +457,9 @@ export default function App() {
       />
     </div>
   );
+}
+
+/** The hidden admin page opens with index.html#admin */
+export default function App() {
+  return window.location.hash === '#admin' ? <AdminPage /> : <Shell />;
 }

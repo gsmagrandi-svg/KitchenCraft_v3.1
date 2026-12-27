@@ -27,6 +27,7 @@ import type {
   ShoppingListItem,
 } from '../../types/fridge';
 import { STARTER_INGREDIENTS, STARTER_RECIPES } from '../../data/tabAData';
+import { pickRotation } from '../../core/rotation';
 import {
   addDaysISO,
   computeMissingIngredientsForRecipes,
@@ -107,7 +108,8 @@ export function TabBCatalogue({
   const [availability, setAvailability] = useState<AvailabilityFilter>('all');
   const [sortBy, setSortBy] = useState<SortOption>('stock');
   const [layoutMode, setLayoutMode] = useState<LayoutMode>('grid');
-  const [selectedRecipeId, setSelectedRecipeId] = useState<string>(STARTER_RECIPES[0].id);
+  const [rotation] = useState(() => pickRotation('catalogue', STARTER_RECIPES, 8));
+  const [selectedRecipeId, setSelectedRecipeId] = useState<string>(rotation[0].id);
 
   useEffect(() => {
     if (!initialRecipeId) return;
@@ -152,7 +154,9 @@ export function TabBCatalogue({
 
   const filteredRecipes = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const browsing = !q && category === 'all' && availability === 'all';
     const list = enrichedRecipes.filter(({ recipe, match }) => {
+      if (browsing && !rotation.some((r) => r.id === recipe.id)) return false;
       if (category !== 'all' && recipe.category !== category) return false;
       if (availability === 'ready' && match.matchPct < 60) return false;
       if (availability === 'partial' && match.matchPct >= 60) return false;
@@ -455,7 +459,7 @@ export function TabBCatalogue({
               aria-pressed={mode === 'recipes'}
               className={`${mode === 'recipes' ? 'kc-btn-b2-primary' : 'kc-btn-b2'} kc-focus-ring min-h-[40px] px-3.5 text-xs`}
             >
-              {b.viewMode.recipes}
+              {b.viewMode.recipes} ({STARTER_RECIPES.length})
             </button>
             <button
               type="button"

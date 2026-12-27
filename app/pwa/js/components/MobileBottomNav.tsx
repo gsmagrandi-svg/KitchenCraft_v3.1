@@ -48,7 +48,7 @@ export function MobileBottomNav({ lang, activeRoute, onNavigate }: MobileBottomN
               type="button"
               onClick={() => onNavigate(tabId)}
               aria-current={isActive ? 'page' : undefined}
-              className="kc-focus-ring relative flex h-full min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 transition-colors"
+              className="kc-focus-ring relative flex h-full min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl px-0 transition-colors"
               style={{
                 color: isActive ? 'var(--kc-accent)' : 'var(--kc-text-muted)',
               }}
@@ -61,7 +61,7 @@ export function MobileBottomNav({ lang, activeRoute, onNavigate }: MobileBottomN
                 />
               )}
               <Icon className="h-[19px] w-[19px] shrink-0" strokeWidth={isActive ? 2.3 : 1.85} />
-              <span className="max-w-full truncate text-[10px] font-semibold leading-tight tracking-tight">
+              <span className="max-w-full truncate text-[9px] font-semibold leading-tight tracking-tight">
                 {tab.mobileLabel}
               </span>
             </button>
@@ -71,12 +71,12 @@ export function MobileBottomNav({ lang, activeRoute, onNavigate }: MobileBottomN
           type="button"
           onClick={() => onNavigate('HF')}
           aria-current={activeRoute === 'HF' ? 'page' : undefined}
-          className="kc-focus-ring flex h-full min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl px-1"
+          className="kc-focus-ring flex h-full min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl px-0"
           style={{ color: activeRoute === 'HF' ? 'var(--kc-accent)' : 'var(--kc-text-muted)' }}
         >
           <Hand className="h-[19px] w-[19px] shrink-0" />
-          <span className="max-w-full truncate text-[10px] font-semibold leading-tight tracking-tight">
-            {HANDS_LABEL[lang]}
+          <span className="max-w-full truncate text-[9px] font-semibold leading-tight tracking-tight">
+            {{ fr: 'Mains', ar: HANDS_LABEL.ar, en: 'Hands' }[lang]}
           </span>
         </button>
       </div>

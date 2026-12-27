@@ -993,3 +993,27 @@ html[dir='rtl'] .kc-craft-rail {
 @media (prefers-reduced-motion: reduce) {
   .launch-splash, .launch-art img { transition: none; }
 }
+
+.kc-mascot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px 0;
+}
+.kc-mascot img {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--kc-surface-raised);
+}
+.kc-mascot p {
+  padding: 8px 14px;
+  border-radius: 16px;
+  border-end-start-radius: 4px;
+  background: var(--kc-surface-raised);
+  color: var(--kc-text);
+  font-size: 14px;
+  font-weight: 600;
+}

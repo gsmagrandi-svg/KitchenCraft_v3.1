@@ -32,6 +32,7 @@ import type {
   ShoppingListItem,
 } from '../../types/fridge';
 import { STARTER_INGREDIENTS } from '../../data/tabAData';
+import { pickRotation } from '../../core/rotation';
 import { getFreshnessInfo, triggerFileDownload } from '../../core/fridgeUtils';
 import { playSound } from '../../core/audio';
 import { kcStore } from '../../core/storage';
@@ -344,6 +345,7 @@ export function TabFChef({
   const f = TAB_F_I18N[lang];
 
   const [activeSubTab, setActiveSubTab] = useState<SubTabFId>('section-f1');
+  const [rotation] = useState(() => pickRotation('chef', CHEF_TECHNIQUES, 2));
   const [favIds, setFavIds] = useState<string[]>(() => loadFavs());
   const [notes, setNotes] = useState<ChefNote[]>(() => loadChefNotes());
   const [noteDraft, setNoteDraft] = useState('');
@@ -696,7 +698,7 @@ export function TabFChef({
 
         <div className="p-5 sm:p-7">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {CHEF_TECHNIQUES.map((tech) => {
+            {rotation.map((tech) => {
               const isFav = favIds.includes(tech.id);
               const isSpeaking = speakingId === `f1-${tech.id}`;
               return (

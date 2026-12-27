@@ -121,7 +121,7 @@ export const TAB_B_I18N: Record<LangCode, TabBI18nBundle> = {
       p2: 'Ingrédients manquants',
     },
     viewMode: {
-      recipes: 'Recettes (16)',
+      recipes: 'Recettes',
       ingredients: 'Ingrédients (28)',
     },
     searchPlaceholder: 'Rechercher en FR, AR ou EN (titre, ingrédient…)…',
@@ -222,7 +222,7 @@ export const TAB_B_I18N: Record<LangCode, TabBI18nBundle> = {
       p2: 'قائمة التسوق',
     },
     viewMode: {
-      recipes: 'الوصفات (16)',
+      recipes: 'الوصفات',
       ingredients: 'المكونات (28)',
     },
     searchPlaceholder: 'ابحث بالعربية أو الفرنسية أو الإنجليزية (عنوان أو مكوّن)…',
@@ -323,7 +323,7 @@ export const TAB_B_I18N: Record<LangCode, TabBI18nBundle> = {
       p2: 'Missing ingredients',
     },
     viewMode: {
-      recipes: 'Recipes (16)',
+      recipes: 'Recipes',
       ingredients: 'Ingredients (28)',
     },
     searchPlaceholder: 'Search in FR, AR, or EN (title, ingredient…)…',

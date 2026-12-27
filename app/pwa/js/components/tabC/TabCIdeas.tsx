@@ -26,6 +26,7 @@ import type {
   ShoppingListItem,
 } from '../../types/fridge';
 import { STARTER_RECIPES } from '../../data/tabAData';
+import { pickRotation } from '../../core/rotation';
 import {
   computeMissingIngredientsForRecipes,
   matchStockToRecipe,
@@ -164,6 +165,7 @@ export function TabCIdeas({
   const [query, setQuery] = useState('');
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const [surpriseCursor, setSurpriseCursor] = useState(0);
+  const [rotation] = useState(() => pickRotation('ideas', STARTER_RECIPES, 8));
 
   const [savedIds, setSavedIds] = useState<string[]>(() => loadSavedIdeas());
   const [notes, setNotes] = useState<IdeaNote[]>(() => loadIdeaNotes());
@@ -204,6 +206,8 @@ export function TabCIdeas({
     const q = query.trim().toLowerCase();
     return enrichedIdeas
       .filter(({ recipe, moods }) => {
+        const browsing = !q && mood === 'all' && category === 'all' && maxTime === 0;
+        if (browsing && !rotation.some((r) => r.id === recipe.id)) return false;
         if (mood !== 'all' && !moods.includes(mood)) return false;
         if (category !== 'all' && recipe.category !== category) return false;
         if (maxTime > 0 && recipe.prepMinutes > maxTime) return false;

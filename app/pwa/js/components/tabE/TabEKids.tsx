@@ -23,6 +23,7 @@ import type {
   ShoppingListItem,
 } from '../../types/fridge';
 import { STARTER_INGREDIENTS } from '../../data/tabAData';
+import { pickRotation } from '../../core/rotation';
 import { getFreshnessInfo } from '../../core/fridgeUtils';
 import { playSound } from '../../core/audio';
 import { kcStore } from '../../core/storage';
@@ -298,6 +299,7 @@ export function TabEKids({
   const e = TAB_E_I18N[lang];
 
   const [activeSubTab, setActiveSubTab] = useState<SubTabEId>('section-e1');
+  const [rotation] = useState(() => pickRotation('kids', KIDS_WORKSHOPS, 2));
   const [completedIds, setCompletedIds] = useState<string[]>(() => loadCompleted());
   const [parentalMode, setParentalMode] = useState<boolean>(() => {
     const raw = kcStore.get(KIDS_PARENTAL_KEY);
@@ -621,7 +623,7 @@ export function TabEKids({
 
         <div className="p-5 sm:p-7">
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {KIDS_WORKSHOPS.map((w) => {
+            {rotation.map((w) => {
               const timer = getTimer(w);
               const totalSec = w.minutes * 60;
               const pct = Math.min(100, Math.max(0, Math.round(((totalSec - timer.remainingSec) / totalSec) * 100)));

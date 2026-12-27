@@ -9,7 +9,7 @@ interface SplashScreenProps {
   onEnter: () => void;
 }
 
-const SPLASH_IMAGE_SRC = './assets/splash-bg.png';
+const SPLASH_IMAGE_SRC = './assets/splash-bg.webp';
 const DECOR_IMAGE_SRC = './assets/decor-bg.jpg';
 // Empty pixel: phones never download the decor
 const EMPTY_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
