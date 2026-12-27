@@ -32,17 +32,55 @@ jobs:
       - name: Build static PWA into dist
         shell: bash
         run: |
-          rm -rf dist
-          mkdir -p dist
-          cp -r app/pwa/* dist/
-          npx --yes esbuild app/pwa/js/App.tsx \
+          set -euo pipefail
+          rm -rf dist /tmp/kc_build
+          mkdir -p dist /tmp/kc_build
+
+          cp -r app/pwa/. dist/
+          rm -f dist/js/*.tsx dist/js/*.ts
+
+          npm --prefix /tmp/kc_build init -y >/dev/null 2>&1
+          npm --prefix /tmp/kc_build install --no-save \
+            react@19 react-dom@19 lucide-react esbuild @tailwindcss/cli
+
+          ENTRY="/tmp/kc_build/entry.tsx"
+          if grep -q "createRoot" app/pwa/js/App.tsx; then
+            ENTRY="$PWD/app/pwa/js/App.tsx"
+          else
+            cat > "$ENTRY" <<EOF
+import React from "react";
+import { createRoot } from "react-dom/client";
+import App from "$PWD/app/pwa/js/App.tsx";
+
+const container = document.getElementById("root");
+if (container) {
+  createRoot(container).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  );
+}
+EOF
+          fi
+
+          /tmp/kc_build/node_modules/.bin/esbuild "$ENTRY" \
             --bundle \
             --format=esm \
+            --jsx=automatic \
             --outfile=dist/App.js \
+            --node-paths=/tmp/kc_build/node_modules \
             --loader:.tsx=tsx \
-            --loader:.ts=ts \
-            --loader:.css=css
-          sed -i 's|src="./js/App.tsx"|src="./App.js"|g' dist/index.html
+            --loader:.ts=ts
+
+          CSS_SRC="app/pwa/css/index.css"
+          [ -f "app/pwa/js/index.css" ] && CSS_SRC="app/pwa/js/index.css"
+          /tmp/kc_build/node_modules/.bin/tailwindcss \
+            -i "$CSS_SRC" \
+            -o dist/App.css \
+            --minify
+
+          test -s dist/App.js
+          test -s dist/App.css
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
