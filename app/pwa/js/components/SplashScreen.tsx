@@ -9,7 +9,7 @@ interface SplashScreenProps {
   onEnter: () => void;
 }
 
-const SPLASH_IMAGE_SRC = '/assets/aistudio/splash-bg_d80ad2d7.jpeg';
+const SPLASH_IMAGE_SRC = './assets/splash-bg.jpeg';
 
 const HOTSPOTS: ReadonlyArray<{ code: LangCode; className: string; aria: string }> = [
   { code: 'fr', className: 'flag-hotspot fr', aria: 'Français — Thème Caméléon' },
