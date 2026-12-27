@@ -44,6 +44,8 @@ html[data-theme='just-peachy'] {
   --kc-shadow-inset: inset 2px 2px 5px rgba(110, 72, 62, 0.14), inset -2px -2px 5px rgba(255, 250, 245, 0.84);
   --kc-recipe-stack: #dfd0bf;
   --kc-recipe-accent-tint: rgba(203, 99, 100, 0.1);
+  --kc-torn-tint: rgba(216, 131, 99, 0.18);
+  --kc-torn-edge: #e4cbb2;
   --kc-font-display: 'Fraunces', Georgia, serif;
   --kc-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
@@ -83,6 +85,8 @@ html[data-theme='cameleon'] {
   --kc-shadow-inset: inset 2px 2px 5px rgba(45, 63, 84, 0.13), inset -2px -2px 5px rgba(255, 255, 255, 0.86);
   --kc-recipe-stack: #cfd8e3;
   --kc-recipe-accent-tint: rgba(168, 151, 179, 0.16);
+  --kc-torn-tint: rgba(102, 132, 168, 0.16);
+  --kc-torn-edge: #cfdbe8;
   --kc-font-display: 'Fraunces', Georgia, serif;
   --kc-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
@@ -122,6 +126,8 @@ html[data-theme='noi'] {
   --kc-shadow-inset: inset 2px 2px 5px rgba(53, 41, 54, 0.14), inset -2px -2px 5px rgba(255, 253, 255, 0.82);
   --kc-recipe-stack: #cbc0d1;
   --kc-recipe-accent-tint: rgba(199, 216, 156, 0.24);
+  --kc-torn-tint: rgba(179, 120, 141, 0.18);
+  --kc-torn-edge: #d7cbd9;
   --kc-font-display: 'Cairo', 'Fraunces', serif;
   --kc-font-body: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
 }
@@ -228,8 +234,10 @@ html[dir='rtl'] .kc-craft-rail {
 }
 
 .kc-craft-header-strip {
+  position: relative;
   background-color: var(--kc-surface);
   background-image:
+    linear-gradient(180deg, var(--kc-torn-tint) 0%, transparent 100%),
     repeating-linear-gradient(
       90deg,
       var(--kc-craft-thread) 0px,
@@ -244,7 +252,41 @@ html[dir='rtl'] .kc-craft-rail {
       transparent 1px,
       transparent 9px
     );
-  border-bottom: 1.5px dashed var(--kc-craft-stitch);
+  border-bottom: none;
+  padding-bottom: 1.75rem !important;
+}
+
+/* Uniform torn-paper ("papier déchiré") deckle rule on every tab & sub-view (FR / AR / EN) */
+.kc-craft-header-strip::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 11px;
+  pointer-events: none;
+  background-color: var(--kc-surface-raised);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0,6 L5,2 L11,7 L18,3 L25,8 L33,2 L41,6 L49,1 L57,7 L66,2 L74,8 L82,3 L90,7 L98,2 L106,7 L113,3 L120,6 L120,12 L0,12 Z' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0,6 L5,2 L11,7 L18,3 L25,8 L33,2 L41,6 L49,1 L57,7 L66,2 L74,8 L82,3 L90,7 L98,2 L106,7 L113,3 L120,6 L120,12 L0,12 Z' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-size: 120px 11px;
+  mask-size: 120px 11px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  filter: drop-shadow(0 -1.5px 0 var(--kc-torn-edge));
+}
+
+.kc-torn-rule {
+  position: relative;
+  height: 12px;
+  width: 100%;
+  background-color: var(--kc-torn-tint);
+  border-top: 1px dashed var(--kc-craft-stitch);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L120,0 L120,6 L113,9 L106,5 L98,10 L90,5 L82,9 L74,4 L66,10 L57,5 L49,11 L41,6 L33,10 L25,4 L18,9 L11,5 L5,10 L0,6 Z' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L120,0 L120,6 L113,9 L106,5 L98,10 L90,5 L82,9 L74,4 L66,10 L57,5 L49,11 L41,6 L33,10 L25,4 L18,9 L11,5 L5,10 L0,6 Z' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-size: 120px 12px;
+  mask-size: 120px 12px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  pointer-events: none;
 }
 
 .kc-craft-frame {
@@ -625,6 +667,45 @@ html[dir='rtl'] .kc-craft-rail {
   -webkit-user-drag: none;
 }
 
+.splash-decor {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .splash-decor {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .splash-decor img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: blur(3px) brightness(0.8);
+    transform: scale(1.02);
+  }
+
+  .hero-bag-wrapper {
+    z-index: 1;
+  }
+
+  .hero-bag-img {
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4));
+  }
+}
+
+/* Full height when the screen is wider than the 9:16 splash */
+@media (min-width: 768px) and (min-aspect-ratio: 9/16) {
+  .hero-bag-img {
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
 .flag-hotspot {
   position: absolute;
   top: 37.5%;
@@ -744,6 +825,113 @@ html[dir='rtl'] .kc-craft-rail {
   outline-offset: 2px;
 }
 
+/* ==========================================================================
+   ELECTRONIC TIMER — TACTILE ROLLING HH:MM:SS DIGITS (NO Master_Style texture)
+   ========================================================================== */
+
+@keyframes kc-digit-roll {
+  0% {
+    opacity: 0.25;
+    transform: translateY(-38%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kc-colon-blink {
+  0%, 48% {
+    opacity: 1;
+  }
+  52%, 100% {
+    opacity: 0.25;
+  }
+}
+
+.kc-digit-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 3.35rem;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--kc-b2-top) 0%, var(--kc-b2-bottom) 100%);
+  border: 1.5px solid var(--kc-border-strong);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.65),
+    0 2px 0 var(--kc-b2-lip),
+    0 4px 10px var(--kc-shadow-dark);
+  color: var(--kc-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.85rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.kc-digit-slot.is-large {
+  width: 2.75rem;
+  height: 3.9rem;
+  font-size: 2.25rem;
+}
+
+.kc-digit-slot.is-running {
+  border-color: var(--kc-accent);
+  color: var(--kc-accent);
+}
+
+.kc-digit-slot.is-finished {
+  border-color: var(--kc-danger);
+  color: var(--kc-danger);
+}
+
+.kc-digit-char {
+  display: inline-block;
+  animation: kc-digit-roll 0.18s ease-out;
+}
+
+.kc-digit-colon {
+  display: inline-flex;
+  align-items: center;
+  height: 3.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--kc-text-muted);
+  line-height: 1;
+}
+
+.kc-digit-colon.is-large {
+  height: 3.9rem;
+  font-size: 2.3rem;
+}
+
+.kc-digit-colon.is-blinking {
+  animation: kc-colon-blink 1s step-end infinite;
+  color: var(--kc-accent);
+}
+
+@media (max-width: 420px) {
+  .kc-digit-slot {
+    width: 1.95rem;
+    height: 2.9rem;
+    font-size: 1.5rem;
+  }
+  .kc-digit-slot.is-large {
+    width: 2.15rem;
+    height: 3.15rem;
+    font-size: 1.7rem;
+  }
+  .kc-digit-colon,
+  .kc-digit-colon.is-large {
+    height: 2.9rem;
+    font-size: 1.5rem;
+  }
+}
+
 @media print {
   .kc-header-bar,
   .kc-bottom-bar,
@@ -755,6 +943,11 @@ html[dir='rtl'] .kc-craft-rail {
   main {
     padding: 0 !important;
     margin: 0 !important;
+  }
+
+  .kc-craft-header-strip::after,
+  .kc-torn-rule {
+    display: none !important;
   }
 
   .kc-surface-raised,
@@ -779,5 +972,9 @@ html[dir='rtl'] .kc-craft-rail {
   .kc-recipe-card,
   body {
     transition: none;
+  }
+  .kc-digit-char,
+  .kc-digit-colon.is-blinking {
+    animation: none;
   }
 }
