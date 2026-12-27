@@ -1,319 +1,952 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-    <title>Cookie check</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-      :root {
-        color-scheme: light dark;
-      }
+@import "tailwindcss";
 
-      body {
-        font-family: 'Inter', Helvetica, Arial, sans-serif;
-        background: light-dark(#F8F8F7, #191919);
-        color: light-dark(#1f1f1f, #e3e3e3);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        min-height: 100vh;
-        margin: 0;
-        padding: 20px;
-        text-align: center;
-      }
+/* ==========================================================================
+   KITCHENCRAFT_v3.1 — SURGICAL STYLE & MASTER PALETTES
+   - FR: Caméléon (LTR)     — Ice Mist, Steel Blue #6684A8, Lavender #A897B3, Terracotta #CC5633, Deep Slate #2D3F54
+   - AR: Noi (RTL Auto)     — Lilac Mist, Smoky Plum #6F5A6D, Pistachio #C7D89C, Forest Sage #5F7B58, Deep Aubergine #352936
+   - EN: Just Peachy (LTR)  — Peach #F5DEC5, Berry Rose #CB6364, Oat #C9B9AC, Sage #97AC7E, Deep Cocoa #3B2927
+   Titles & subtitles ALWAYS use --kc-text (dominant deep ink), NEVER pale tints.
+   ========================================================================== */
 
-      .container {
-        background: light-dark(#FFFFFF, #1F1F1F);
-        padding: 32px;
-        border-radius: 16px;
-        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
-        max-width: min(80%, 500px);
-        width: 100%;
-        color: light-dark(#2B2D31, #D4D4D4);
-      }
+:root,
+html[data-theme='just-peachy'] {
+  --kc-bg: #f8ebde;
+  --kc-surface: #f5dec5;
+  --kc-surface-raised: #fdf6ee;
+  --kc-surface-inset: #ecdbc9;
+  --kc-rail: #e9d9c8;
+  --kc-band: #cb6364;
+  --kc-band-ink: #fdf5eb;
+  --kc-sage: #97ac7e;
+  --kc-border: rgba(59, 41, 39, 0.14);
+  --kc-border-strong: rgba(59, 41, 39, 0.24);
+  --kc-text: #3b2927;
+  --kc-text-muted: #5f4540;
+  --kc-accent: #c85f5e;
+  --kc-accent-top: #dc7b77;
+  --kc-accent-bottom: #a64647;
+  --kc-accent-secondary: #d88363;
+  --kc-accent-hover: #b25052;
+  --kc-accent-soft: rgba(203, 99, 100, 0.14);
+  --kc-accent-ink: #fffaf5;
+  --kc-danger: #9c383b;
+  --kc-danger-top: #b84a4d;
+  --kc-danger-bottom: #7c282b;
+  --kc-b2-top: #faf1e7;
+  --kc-b2-bottom: #e8d8c5;
+  --kc-b2-lip: #b59c85;
+  --kc-craft-stitch: rgba(139, 98, 72, 0.34);
+  --kc-craft-thread: rgba(59, 41, 39, 0.045);
+  --kc-shadow-light: rgba(255, 250, 245, 0.88);
+  --kc-shadow-dark: rgba(110, 72, 62, 0.16);
+  --kc-shadow-raised: 6px 6px 16px var(--kc-shadow-dark), -6px -6px 16px var(--kc-shadow-light);
+  --kc-shadow-soft: 3px 3px 9px var(--kc-shadow-dark), -3px -3px 9px var(--kc-shadow-light);
+  --kc-shadow-inset: inset 2px 2px 5px rgba(110, 72, 62, 0.14), inset -2px -2px 5px rgba(255, 250, 245, 0.84);
+  --kc-recipe-stack: #dfd0bf;
+  --kc-recipe-accent-tint: rgba(203, 99, 100, 0.1);
+  --kc-torn-tint: rgba(216, 131, 99, 0.18);
+  --kc-torn-edge: #e4cbb2;
+  --kc-font-display: 'Fraunces', Georgia, serif;
+  --kc-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
 
-      h1 {
-        font-size: 20px;
-        font-weight: 500;
-        margin-top: 1rem;
-        margin-bottom: 1rem;
-        color: light-dark(#2B2D31, #D4D4D4);
-      }
+html[data-theme='cameleon'] {
+  --kc-bg: #eef2f6;
+  --kc-surface: #e3e9f0;
+  --kc-surface-raised: #f8fafc;
+  --kc-surface-inset: #dde5ee;
+  --kc-rail: #d8e1ec;
+  --kc-band: #6684a8;
+  --kc-band-ink: #f4f7fa;
+  --kc-sage: #76b8d6;
+  --kc-border: rgba(45, 63, 84, 0.15);
+  --kc-border-strong: rgba(45, 63, 84, 0.28);
+  --kc-text: #27374b;
+  --kc-text-muted: #4b5d73;
+  --kc-accent: #c95834;
+  --kc-accent-top: #df6f4a;
+  --kc-accent-bottom: #a54020;
+  --kc-accent-secondary: #6684a8;
+  --kc-accent-hover: #ae4726;
+  --kc-accent-soft: rgba(102, 132, 168, 0.16);
+  --kc-accent-ink: #fffaf7;
+  --kc-danger: #9f362d;
+  --kc-danger-top: #ba4a40;
+  --kc-danger-bottom: #7d251d;
+  --kc-b2-top: #f7f9fb;
+  --kc-b2-bottom: #dce3ec;
+  --kc-b2-lip: #96a7bc;
+  --kc-craft-stitch: rgba(102, 132, 168, 0.42);
+  --kc-craft-thread: rgba(45, 63, 84, 0.045);
+  --kc-shadow-light: rgba(255, 255, 255, 0.92);
+  --kc-shadow-dark: rgba(45, 63, 84, 0.14);
+  --kc-shadow-raised: 6px 6px 16px var(--kc-shadow-dark), -6px -6px 16px var(--kc-shadow-light);
+  --kc-shadow-soft: 3px 3px 9px var(--kc-shadow-dark), -3px -3px 9px var(--kc-shadow-light);
+  --kc-shadow-inset: inset 2px 2px 5px rgba(45, 63, 84, 0.13), inset -2px -2px 5px rgba(255, 255, 255, 0.86);
+  --kc-recipe-stack: #cfd8e3;
+  --kc-recipe-accent-tint: rgba(168, 151, 179, 0.16);
+  --kc-torn-tint: rgba(102, 132, 168, 0.16);
+  --kc-torn-edge: #cfdbe8;
+  --kc-font-display: 'Fraunces', Georgia, serif;
+  --kc-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
 
-      p {
-        font-size: 14px;
-        color: light-dark(#2B2D31, #D4D4D4);
-        line-height: 21px;
-        margin: 0 0 1.5rem 0;
-      }
+html[data-theme='noi'] {
+  --kc-bg: #ebe6ee;
+  --kc-surface: #dfd8e3;
+  --kc-surface-raised: #f7f4f8;
+  --kc-surface-inset: #dad1df;
+  --kc-rail: #d3c9d8;
+  --kc-band: #6f5a6d;
+  --kc-band-ink: #f4eff6;
+  --kc-sage: #5f7b58;
+  --kc-border: rgba(53, 41, 54, 0.15);
+  --kc-border-strong: rgba(53, 41, 54, 0.28);
+  --kc-text: #352936;
+  --kc-text-muted: #5b495d;
+  --kc-accent: #5f7b58;
+  --kc-accent-top: #73926b;
+  --kc-accent-bottom: #475f41;
+  --kc-accent-secondary: #b3788d;
+  --kc-accent-hover: #4e6748;
+  --kc-accent-soft: rgba(199, 216, 156, 0.34);
+  --kc-accent-ink: #f8fbf6;
+  --kc-danger: #8e4259;
+  --kc-danger-top: #aa556e;
+  --kc-danger-bottom: #6d2f42;
+  --kc-b2-top: #f7f3f8;
+  --kc-b2-bottom: #dcd3e1;
+  --kc-b2-lip: #96839a;
+  --kc-craft-stitch: rgba(111, 90, 109, 0.38);
+  --kc-craft-thread: rgba(53, 41, 54, 0.045);
+  --kc-shadow-light: rgba(255, 253, 255, 0.9);
+  --kc-shadow-dark: rgba(53, 41, 54, 0.15);
+  --kc-shadow-raised: 6px 6px 16px var(--kc-shadow-dark), -6px -6px 16px var(--kc-shadow-light);
+  --kc-shadow-soft: 3px 3px 9px var(--kc-shadow-dark), -3px -3px 9px var(--kc-shadow-light);
+  --kc-shadow-inset: inset 2px 2px 5px rgba(53, 41, 54, 0.14), inset -2px -2px 5px rgba(255, 253, 255, 0.82);
+  --kc-recipe-stack: #cbc0d1;
+  --kc-recipe-accent-tint: rgba(199, 216, 156, 0.24);
+  --kc-torn-tint: rgba(179, 120, 141, 0.18);
+  --kc-torn-edge: #d7cbd9;
+  --kc-font-display: 'Cairo', 'Fraunces', serif;
+  --kc-font-body: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
 
-      .icon {
-        margin-bottom: 1rem;
-        line-height: 0;
-      }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-      .button-container {
-        display: flex;
-        justify-content: flex-end;
-        gap: 10px;
-        margin-top: 2rem;
-      }
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
 
-      button {
-        background-color: light-dark(#fff, #323232);
-        color: light-dark(#2B2D31, #FCFCFC);
-        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
-        border-radius: 12px;
-        padding: 8px 12px;
-        font-size: 14px;
-        line-height: 21px;
-        cursor: pointer;
-        transition: background-color 0.2s;
-        font-weight: 400;
-        font-family: 'Inter', Helvetica, Arial, sans-serif;
-        width: 100%;
-      }
+/* STRICT ANTI-DRIFT RULE: Full-page background stays completely flat & clean (NO texture) */
+body {
+  background-color: var(--kc-bg);
+  color: var(--kc-text);
+  font-family: var(--kc-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
 
-      button:hover {
-        background-color: light-dark(#EAEAEB, #424242);
-      }
+/* Inputs & selects strictly clean & untextured */
+input,
+select,
+textarea {
+  background-image: none !important;
+}
 
-      .hidden {
-        display: none;
-      }
+.kc-font-display {
+  font-family: var(--kc-font-display);
+}
 
-      /* Loading Spinner Animation */
-      .spinner {
-        margin: 0 auto 1.5rem auto;
-        width: 40px;
-        height: 40px;
-        border: 4px solid light-dark(#f0f0f0, #262626);
-        border-top: 4px solid light-dark(#076eff, #87a9ff); /* Blue color */
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
-      }
+/* Dominant dark headings guaranteed on all palettes */
+.kc-title-dominant {
+  color: var(--kc-text);
+  font-family: var(--kc-font-display);
+}
 
-      .logo {
-        border-radius: 10px;
-        display: block;
-        margin: 0 auto 2rem auto;
-      }
+.kc-subtitle-dominant {
+  color: var(--kc-text-muted);
+}
 
-      .logo.hidden {
-        display: none;
-      }
+/* Clean flat interior surfaces (NO craft texture inside body/content cards) */
+.kc-surface-raised {
+  background-color: var(--kc-surface-raised);
+  box-shadow: var(--kc-shadow-raised);
+  border: 1px solid var(--kc-border);
+}
 
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="container">
-      <img
-        class="logo"
-        src="https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-512dp/logo_ai_studio_color_1x_web_512dp.png"
-        alt="AI Studio Logo"
-        width="256"
-        height="256"
-      />
-      <div class="spinner"></div>
-      <div id="error-ui" class="hidden">
-        <div class="icon">
-          <svg
-            version="1.1"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            width="48px"
-            height="48px"
-            fill="#D73A49"
-          >
-            <path
-              d="M12,2C6.486,2,2,6.486,2,12s4.486,10,10,10s10-4.486,10-10S17.514,2,12,2z M13,17h-2v-2h2V17z M13,13h-2V7h2V13z"
-            />
-          </svg>
-        </div>
-        <div id="stepOne" class="text-container">
-          <h1>Action required to load your app</h1>
-          <p>
-            It looks like your browser is blocking a required security cookie, which is common on
-            older versions of iOS and Safari.
-          </p>
-          <div class="button-container">
-            <button id="authInSeparateWindowButton" onclick="redirectToReturnUrl(true)">Authenticate in new window</button>
-          </div>
-        </div>
-        <div id="stepTwo" class="text-container hidden">
-          <h1>Action required to load your app</h1>
-          <p>
-            It looks like your browser is blocking a required security cookie, which is common on
-            older versions of iOS and Safari.
-          </p>
-          <div class="button-container">
-            <button id="interactButton" onclick="redirectToReturnUrl(false)">Close and continue</button>
-          </div>
-        </div>
-        <div id="stepThree" class="text-container hidden">
-          <h1>Almost there!</h1>
-          <p>
-            Grant permission for the required security cookie below.
-          </p>
-          <div class="button-container">
-            <button id="grantPermissionButton" onclick="grantStorageAccess()">Grant permission</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <script>
-      const AUTH_FLOW_TEST_COOKIE_NAME = '__SECURE-aistudio_auth_flow_may_set_cookies';
-      const COOKIE_VALUE = 'true';
+.kc-surface-soft {
+  background-color: var(--kc-surface-raised);
+  box-shadow: var(--kc-shadow-soft);
+  border: 1px solid var(--kc-border);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
 
-      function getCookie(name) {
-        const cookies = document.cookie.split(';');
-        for (let i = 0; i < cookies.length; i++) {
-          let cookie = cookies[i].trim();
-          if (cookie.startsWith(name + '=')) {
-            return cookie.substring(name.length + 1);
-          }
-        }
-        return null;
-      }
+.kc-surface-inset {
+  background-color: var(--kc-surface-inset);
+  box-shadow: var(--kc-shadow-inset);
+}
 
-      function setAuthFlowTestCookie() {
-        // Set the cookie's TTL to 1 minute. This is a short lived cookie because it is only used
-        // when the user does not have an auth token or their auth token needs to be reset.
-        // Making this cookie too long-lived allows the user to get into a state where they can't
-        // mint a new auth token.
-        document.cookie = `${AUTH_FLOW_TEST_COOKIE_NAME}=${COOKIE_VALUE}; Path=/; Secure; SameSite=None; Domain=${window.location.hostname}; Partitioned; Max-Age=60;`;
-      }
+.kc-surface-band {
+  background-color: var(--kc-band);
+  color: var(--kc-band-ink);
+  box-shadow: var(--kc-shadow-soft);
+}
 
-      /**
-       * Returns true if the test cookie is set, false otherwise.
-       */
-      function authFlowTestCookieIsSet() {
-        return getCookie(AUTH_FLOW_TEST_COOKIE_NAME) === COOKIE_VALUE;
-      }
+/* ==========================================================================
+   MASTER_STYLE.JPG — STRICTLY BOUNDED CRAFT TEXTURE
+   ONLY for: Headers, Sidebar Rail, Badges, Outer Frames, Borders & Header Decor.
+   NEVER for: body backgrounds, inputs, selects, dense text, or tables.
+   ========================================================================== */
 
-      /**
-       * Returns the return_url query param as a URL if it has the same scheme and origin as this
-       * page, or null otherwise. The auth script only sends users here with a return url on the
-       * applet's own origin, so any other url (another site, or a scheme such as javascript:,
-       * data: or blob:) is rejected.
-       */
-      function getSameOriginReturnUrl() {
-        const returnUrlStr = new URLSearchParams(window.location.search).get('return_url');
-        if (!returnUrlStr) {
-          return null;
-        }
-        let returnUrl;
-        try {
-          returnUrl = new URL(returnUrlStr);
-        } catch (err) {
-          return null;
-        }
-        if (
-          returnUrl.protocol !== window.location.protocol ||
-          returnUrl.origin !== window.location.origin
-        ) {
-          return null;
-        }
-        return returnUrl;
-      }
+.kc-craft-rail {
+  background-color: var(--kc-rail);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      var(--kc-craft-thread) 0px,
+      var(--kc-craft-thread) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      var(--kc-craft-thread) 0px,
+      var(--kc-craft-thread) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+  border-inline-end: 1px solid var(--kc-border-strong);
+  box-shadow: 4px 0 18px var(--kc-shadow-dark);
+}
 
-      /**
-       * Redirects to the return url. If autoClose is true, then the return url will be opened in a
-       * new window, and it will be closed automatically when the page loads.
-       * Options:
-       *   storageAccessGranted: if true, appends __storage_access_granted=1 to
-       *   the return url so the Lua auth script can set the test cookie
-       *   server-side (needed for Safari/iOS where document.cookie is blocked).
-       */
-      async function redirectToReturnUrl(autoClose, storageAccessGranted = false) {
-        const returnUrl = getSameOriginReturnUrl();
-        if (!returnUrl) {
-          console.error('Return URL blocked: it must be on the same origin as this page');
-          return;
-        }
+html[dir='rtl'] .kc-craft-rail {
+  box-shadow: -4px 0 18px var(--kc-shadow-dark);
+}
 
-        if (storageAccessGranted) {
-          returnUrl.searchParams.set('__storage_access_granted', '1');
-        }
+.kc-craft-header-strip {
+  position: relative;
+  background-color: var(--kc-surface);
+  background-image:
+    linear-gradient(180deg, var(--kc-torn-tint) 0%, transparent 100%),
+    repeating-linear-gradient(
+      90deg,
+      var(--kc-craft-thread) 0px,
+      var(--kc-craft-thread) 1px,
+      transparent 1px,
+      transparent 9px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--kc-craft-thread) 0px,
+      var(--kc-craft-thread) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  border-bottom: none;
+  padding-bottom: 1.75rem !important;
+}
 
-        if (autoClose) {
-          returnUrl.searchParams.set('__auto_close', '1');
-          const url = new URL(window.location.href);
-          url.searchParams.set('return_url', returnUrl.toString());
-          // Land on the cookie check page first, so the user can interact with it before proceeding
-          // to the return url where cookies can be set.
-          window.open(url.toString(), '_blank');
-          const hasAccess = await document.hasStorageAccess();
-          document.querySelector('#stepOne').classList.add('hidden');
-          if (!hasAccess) {
-            document.querySelector('#stepThree').classList.remove('hidden');
-          } else {
-            window.location.reload();
-          }
-        } else {
-          window.location.href = returnUrl.toString();
-        }
-      }
+/* Uniform torn-paper ("papier déchiré") deckle rule on every tab & sub-view (FR / AR / EN) */
+.kc-craft-header-strip::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 11px;
+  pointer-events: none;
+  background-color: var(--kc-surface-raised);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0,6 L5,2 L11,7 L18,3 L25,8 L33,2 L41,6 L49,1 L57,7 L66,2 L74,8 L82,3 L90,7 L98,2 L106,7 L113,3 L120,6 L120,12 L0,12 Z' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0,6 L5,2 L11,7 L18,3 L25,8 L33,2 L41,6 L49,1 L57,7 L66,2 L74,8 L82,3 L90,7 L98,2 L106,7 L113,3 L120,6 L120,12 L0,12 Z' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-size: 120px 11px;
+  mask-size: 120px 11px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  filter: drop-shadow(0 -1.5px 0 var(--kc-torn-edge));
+}
 
-      /**
-       * Grants the browser permission to set cookies. If successful, then it redirects to the
-       * return url.
-       */
-      async function grantStorageAccess() {
-        try {
-          await document.requestStorageAccess();
-          // Recent Safari/iOS versions block document.cookie entirely in
-          // cross-site iframes, even after requestStorageAccess(). Only
-          // server-side Set-Cookie headers work. Signal to the Lua auth script
-          // via query param so it can set the test cookie server-side.
-          redirectToReturnUrl(false, /* storageAccessGranted= */ true);
-        } catch (err) {
-          console.log('error after button click: ', err);
-        }
-      }
+.kc-torn-rule {
+  position: relative;
+  height: 12px;
+  width: 100%;
+  background-color: var(--kc-torn-tint);
+  border-top: 1px dashed var(--kc-craft-stitch);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L120,0 L120,6 L113,9 L106,5 L98,10 L90,5 L82,9 L74,4 L66,10 L57,5 L49,11 L41,6 L33,10 L25,4 L18,9 L11,5 L5,10 L0,6 Z' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L120,0 L120,6 L113,9 L106,5 L98,10 L90,5 L82,9 L74,4 L66,10 L57,5 L49,11 L41,6 L33,10 L25,4 L18,9 L11,5 L5,10 L0,6 Z' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask-size: 120px 12px;
+  mask-size: 120px 12px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  pointer-events: none;
+}
 
-      /**
-       * Verifies that the browser can set cookies. If it can, then it redirects to the return url.
-       * If it can't, then it shows the error UI.
-       */
-      function verifyCanSetCookies() {
-        setAuthFlowTestCookie();
-        if (authFlowTestCookieIsSet()) {
-          // Check if we are on the auto-close flow, and if so show the interact button.
-          const returnUrl = getSameOriginReturnUrl();
-          const autoClose = returnUrl !== null && returnUrl.searchParams.has('__auto_close');
-          if (autoClose) {
-            document.querySelector('#stepOne').classList.add('hidden');
-            document.querySelector('#stepTwo').classList.remove('hidden');
-          } else {
-            redirectToReturnUrl(false);
-            return;
-          }
-        }
-        // The cookie could not be set, so initiate the recovery flow.
-        document.querySelector('.logo').classList.add('hidden');
-        document.querySelector('.spinner').classList.add('hidden');
-        document.querySelector('#error-ui').classList.remove('hidden');
-      }
+.kc-craft-frame {
+  border: 1.5px solid var(--kc-border-strong);
+  box-shadow: var(--kc-shadow-raised);
+  background-color: var(--kc-surface-raised);
+  overflow: hidden;
+}
 
-      // Start the cookie verification process.
-      verifyCanSetCookies();
-    </script>
-  </body>
-</html>
+.kc-craft-badge {
+  background-color: var(--kc-surface);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      var(--kc-craft-thread) 0px,
+      var(--kc-craft-thread) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  border: 1px dashed var(--kc-craft-stitch);
+  box-shadow: 0 1px 2px var(--kc-shadow-dark);
+  color: var(--kc-text);
+}
+
+/* S2–S5 inspired clay framed icon tiles (strictly for headers & category badges) */
+.kc-clay-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(155deg, var(--kc-b2-top), var(--kc-b2-bottom));
+  border: 1px solid var(--kc-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 2px 0 var(--kc-b2-lip),
+    0 5px 10px var(--kc-shadow-dark);
+  color: var(--kc-accent);
+  flex-shrink: 0;
+}
+
+/* Header & Mobile Bar */
+.kc-header-bar {
+  background-color: var(--kc-surface);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--kc-craft-thread) 0px,
+    var(--kc-craft-thread) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+  border-bottom: 1.5px solid var(--kc-border-strong);
+  box-shadow: 0 3px 12px var(--kc-shadow-dark);
+}
+
+.kc-bottom-bar {
+  background-color: var(--kc-surface);
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--kc-craft-thread) 0px,
+    var(--kc-craft-thread) 1px,
+    transparent 1px,
+    transparent 10px
+  );
+  border-top: 1.5px solid var(--kc-border-strong);
+  box-shadow: 0 -3px 14px var(--kc-shadow-dark);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ==========================================================================
+   B2.JPG — TACTILE COFFEE-KRAFT BEVELED BUTTONS
+   States: default, hover, pressed/active, disabled, focus-visible (RTL-safe)
+   ========================================================================== */
+
+.kc-btn-b2,
+.kc-btn-b2-primary,
+.kc-btn-b2-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 10px;
+  font-family: var(--kc-font-body);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: transform 0.1s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.kc-btn-b2 {
+  background: linear-gradient(180deg, var(--kc-b2-top) 0%, var(--kc-b2-bottom) 100%);
+  color: var(--kc-text);
+  border: 1px solid var(--kc-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 2px 0 var(--kc-b2-lip),
+    0 4px 8px var(--kc-shadow-dark);
+}
+
+.kc-btn-b2:hover:not(:disabled) {
+  filter: brightness(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 0 var(--kc-b2-lip),
+    0 6px 12px var(--kc-shadow-dark);
+}
+
+.kc-btn-b2:active:not(:disabled),
+.kc-btn-b2[aria-pressed='true'] {
+  transform: translateY(1.5px);
+  background: linear-gradient(180deg, var(--kc-b2-bottom) 0%, var(--kc-b2-top) 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.14),
+    0 0 0 var(--kc-b2-lip);
+}
+
+.kc-btn-b2-primary {
+  background: linear-gradient(180deg, var(--kc-accent-top) 0%, var(--kc-accent) 55%, var(--kc-accent-bottom) 100%);
+  color: var(--kc-accent-ink);
+  border: 1px solid rgba(0, 0, 0, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 2px 0 rgba(0, 0, 0, 0.28),
+    0 5px 10px var(--kc-shadow-dark);
+}
+
+.kc-btn-b2-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 2px 0 rgba(0, 0, 0, 0.3),
+    0 6px 14px var(--kc-shadow-dark);
+}
+
+.kc-btn-b2-primary:active:not(:disabled) {
+  transform: translateY(1.5px);
+  filter: brightness(0.96);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.28),
+    0 0 0 rgba(0, 0, 0, 0.2);
+}
+
+.kc-btn-b2-danger {
+  background: linear-gradient(180deg, var(--kc-danger-top) 0%, var(--kc-danger) 55%, var(--kc-danger-bottom) 100%);
+  color: #fff8f6;
+  border: 1px solid rgba(0, 0, 0, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 0 rgba(0, 0, 0, 0.28),
+    0 4px 8px var(--kc-shadow-dark);
+}
+
+.kc-btn-b2-danger:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.kc-btn-b2-danger:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.kc-btn-b2:disabled,
+.kc-btn-b2-primary:disabled,
+.kc-btn-b2-danger:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+  filter: grayscale(0.2);
+  transform: none;
+}
+
+/* ==========================================================================
+   S1_1.JPG & S1.JPG — TACTILE STITCHED TAG SUB-TABS (RTL-SAFE)
+   ========================================================================== */
+
+.kc-subtab-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+  scrollbar-width: none;
+}
+
+.kc-subtab-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.kc-subtab-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding-inline-start: 14px;
+  padding-inline-end: 24px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, var(--kc-b2-top) 0%, var(--kc-b2-bottom) 100%);
+  color: var(--kc-text);
+  border: 1px solid var(--kc-border-strong);
+  box-shadow:
+    inset 0 0 0 2px var(--kc-surface-raised),
+    inset 0 0 0 3px var(--kc-craft-stitch),
+    0 2px 0 var(--kc-b2-lip),
+    0 4px 8px var(--kc-shadow-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+/* Woven tag eyelet dot (flips naturally in RTL via inline-end) */
+.kc-subtab-tag::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 9px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+  background-color: var(--kc-bg);
+  border: 1px solid var(--kc-border-strong);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.22);
+}
+
+.kc-subtab-tag:hover {
+  transform: translateY(-1px);
+}
+
+.kc-subtab-tag:active {
+  transform: translateY(1px);
+}
+
+.kc-subtab-tag.is-active {
+  background: linear-gradient(180deg, var(--kc-accent-top) 0%, var(--kc-accent) 100%);
+  color: var(--kc-accent-ink);
+  border-color: rgba(0, 0, 0, 0.24);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.18),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.42),
+    0 2px 0 rgba(0, 0, 0, 0.28),
+    0 5px 12px var(--kc-shadow-dark);
+}
+
+.kc-subtab-tag.is-active::after {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+.kc-subtab-tag.is-p2 {
+  background: var(--kc-band);
+  color: var(--kc-band-ink);
+  border-color: rgba(0, 0, 0, 0.2);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.35),
+    0 2px 0 rgba(0, 0, 0, 0.24),
+    0 4px 10px var(--kc-shadow-dark);
+}
+
+.kc-subtab-tag.is-p2::after {
+  background-color: var(--kc-band-ink);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   RECETTES.JPG — STACKED TACTILE RECIPE CARDS (NO Impact/Risk/Effort)
+   ========================================================================== */
+
+.kc-recipe-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--kc-surface-raised);
+  border: 1.5px solid var(--kc-border-strong);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow:
+    0 4px 0 var(--kc-recipe-stack),
+    0 5px 0 var(--kc-border-strong),
+    0 10px 18px var(--kc-shadow-dark);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.kc-recipe-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0 var(--kc-recipe-stack),
+    0 7px 0 var(--kc-border-strong),
+    0 14px 22px var(--kc-shadow-dark);
+}
+
+.kc-metric-tile {
+  border-radius: 10px;
+  padding: 8px 6px;
+  text-align: center;
+  background-color: var(--kc-surface);
+  border: 1px solid var(--kc-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.kc-metric-tile.is-highlight {
+  background-color: var(--kc-recipe-accent-tint);
+  border-color: var(--kc-border-strong);
+}
+
+.kc-focus-ring:focus-visible {
+  outline: 2.5px solid var(--kc-accent);
+  outline-offset: 2px;
+}
+
+/* Semantic freshness badges (always paired with explicit text label) */
+.kc-badge-fresh {
+  background-color: rgba(95, 123, 88, 0.18);
+  color: #2c4a26;
+  border: 1px solid rgba(95, 123, 88, 0.36);
+}
+
+.kc-badge-soon {
+  background-color: rgba(217, 138, 25, 0.18);
+  color: #704104;
+  border: 1px solid rgba(217, 138, 25, 0.4);
+}
+
+.kc-badge-expired {
+  background-color: rgba(176, 62, 65, 0.16);
+  color: #721c20;
+  border: 1px solid rgba(176, 62, 65, 0.36);
+}
+
+/* ==========================================================================
+   LOCKED SPLASH SCREEN — 9:16 UNCROPPED KRAFT BAG & ZERO-HALO HOTSPOTS
+   Do NOT modify geometry, gradient, or invisible zero-halo hotspot behavior.
+   ========================================================================== */
+
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to bottom, #c9a876, #a8895c);
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+.splash-overlay.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-bag-wrapper {
+  position: relative;
+  display: inline-block;
+  max-height: 100vh;
+  max-height: 100dvh;
+  line-height: 0;
+}
+
+.hero-bag-img {
+  display: block;
+  max-height: 100vh;
+  max-height: 100dvh;
+  max-width: 100vw;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.flag-hotspot {
+  position: absolute;
+  top: 37.5%;
+  transform: translate(-50%, -50%);
+  width: 7.8%;
+  box-sizing: border-box;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flag-hotspot.fr {
+  left: 20.2%;
+}
+
+.flag-hotspot.ar {
+  left: 29.3%;
+}
+
+.flag-hotspot.uk {
+  left: 38.9%;
+}
+
+.flag-hotspot:hover,
+.flag-hotspot:focus,
+.flag-hotspot:focus-visible,
+.flag-hotspot:active {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.flag-hover-label {
+  position: absolute;
+  top: 41.6%;
+  left: 29.3%;
+  transform: translate(-50%, -2px);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(61, 46, 30, 0.88);
+  color: #f6e7c8;
+  border: 1px solid rgba(217, 164, 65, 0.7);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 12;
+  font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+}
+
+.flag-hover-label.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.splash-toast {
+  position: absolute;
+  bottom: 4.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(61, 46, 30, 0.88);
+  color: #f6e7c8;
+  border: 1px solid rgba(217, 164, 65, 0.65);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  max-width: 90%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 14;
+  font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+}
+
+.splash-enter-btn {
+  position: absolute;
+  bottom: 4.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(61, 46, 30, 0.9);
+  color: #f6e7c8;
+  border: 1px solid rgba(217, 164, 65, 0.78);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 14;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+  font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+}
+
+.splash-enter-btn:hover {
+  background: rgba(45, 32, 18, 0.96);
+  transform: translateX(-50%) translateY(-1px);
+}
+
+.splash-enter-btn:focus-visible {
+  outline: 2px solid #f6e7c8;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   ELECTRONIC TIMER — TACTILE ROLLING HH:MM:SS DIGITS (NO Master_Style texture)
+   ========================================================================== */
+
+@keyframes kc-digit-roll {
+  0% {
+    opacity: 0.25;
+    transform: translateY(-38%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kc-colon-blink {
+  0%, 48% {
+    opacity: 1;
+  }
+  52%, 100% {
+    opacity: 0.25;
+  }
+}
+
+.kc-digit-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 3.35rem;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--kc-b2-top) 0%, var(--kc-b2-bottom) 100%);
+  border: 1.5px solid var(--kc-border-strong);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.08),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.65),
+    0 2px 0 var(--kc-b2-lip),
+    0 4px 10px var(--kc-shadow-dark);
+  color: var(--kc-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.85rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.kc-digit-slot.is-large {
+  width: 2.75rem;
+  height: 3.9rem;
+  font-size: 2.25rem;
+}
+
+.kc-digit-slot.is-running {
+  border-color: var(--kc-accent);
+  color: var(--kc-accent);
+}
+
+.kc-digit-slot.is-finished {
+  border-color: var(--kc-danger);
+  color: var(--kc-danger);
+}
+
+.kc-digit-char {
+  display: inline-block;
+  animation: kc-digit-roll 0.18s ease-out;
+}
+
+.kc-digit-colon {
+  display: inline-flex;
+  align-items: center;
+  height: 3.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--kc-text-muted);
+  line-height: 1;
+}
+
+.kc-digit-colon.is-large {
+  height: 3.9rem;
+  font-size: 2.3rem;
+}
+
+.kc-digit-colon.is-blinking {
+  animation: kc-colon-blink 1s step-end infinite;
+  color: var(--kc-accent);
+}
+
+@media (max-width: 420px) {
+  .kc-digit-slot {
+    width: 1.95rem;
+    height: 2.9rem;
+    font-size: 1.5rem;
+  }
+  .kc-digit-slot.is-large {
+    width: 2.15rem;
+    height: 3.15rem;
+    font-size: 1.7rem;
+  }
+  .kc-digit-colon,
+  .kc-digit-colon.is-large {
+    height: 2.9rem;
+    font-size: 1.5rem;
+  }
+}
+
+@media print {
+  .kc-header-bar,
+  .kc-bottom-bar,
+  .kc-craft-rail,
+  .kc-no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .kc-craft-header-strip::after,
+  .kc-torn-rule {
+    display: none !important;
+  }
+
+  .kc-surface-raised,
+  .kc-surface-soft,
+  .kc-surface-inset,
+  .kc-surface-band,
+  .kc-craft-frame,
+  .kc-recipe-card {
+    box-shadow: none !important;
+    border: 1px solid #d4cfc7 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-overlay,
+  .flag-hover-label,
+  .splash-enter-btn,
+  .kc-btn-b2,
+  .kc-btn-b2-primary,
+  .kc-btn-b2-danger,
+  .kc-subtab-tag,
+  .kc-recipe-card,
+  body {
+    transition: none;
+  }
+  .kc-digit-char,
+  .kc-digit-colon.is-blinking {
+    animation: none;
+  }
+}
+
+.splash-decor { display: none; }
+@media (min-width: 768px) {
+  .splash-decor { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .splash-decor img { width: 100%; height: 100%; object-fit: cover; filter: blur(3px) brightness(0.8); transform: scale(1.02); }
+  .hero-bag-wrapper { z-index: 1; }
+  .hero-bag-img { filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4)); }
+}
+@media (min-width: 768px) and (min-aspect-ratio: 9/16) {
+  .hero-bag-img { height: 100vh; height: 100dvh; }
+}
