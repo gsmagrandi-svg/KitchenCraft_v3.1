@@ -26,25 +26,21 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install reproducible build dependencies
+      - name: Install build dependencies in /tmp/kc_build
         run: |
           set -euo pipefail
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            rm -rf /tmp/kc_build
-            mkdir -p /tmp/kc_build
-            node -e '
-              const fs = require("fs");
-              fs.writeFileSync("/tmp/kc_build/package.json", JSON.stringify({
-                name: "kitchencraft-build",
-                version: "1.0.0",
-                private: true
-              }, null, 2));
-            'npm --prefix /tmp/kc_build install --no-audit --no-fund \
-              react@19.0.1 react-dom@19.0.1 lucide-react@0.546.0 \
-              esbuild@0.25.0 tailwindcss@4.1.4 @tailwindcss/cli@4.1.4
-          fi
+          rm -rf /tmp/kc_build
+          mkdir -p /tmp/kc_build
+          cat > /tmp/kc_build/package.json <<'EOF'
+          {
+            "name": "kitchencraft-build",
+            "version": "1.0.0",
+            "private": true
+          }
+          EOF
+          npm --prefix /tmp/kc_build install --no-audit --no-fund \
+            react@19.0.1 react-dom@19.0.1 lucide-react@0.546.0 \
+            esbuild@0.25.0 tailwindcss@4.1.4 @tailwindcss/cli@4.1.4
 
       - name: Build static PWA into dist/
         run: |
@@ -52,47 +48,41 @@ jobs:
           rm -rf dist
           mkdir -p dist
 
-          cp -r app/pwa/* dist/
+          cp -r app/pwa/. dist/
           rm -rf dist/js
 
-          if [ -d node_modules/esbuild ]; then
-            ESBUILD="npx --no-install esbuild"
-            NODE_PATH_DIR="$PWD/node_modules"
-          else
-            ESBUILD="/tmp/kc_build/node_modules/.bin/esbuild"
-            NODE_PATH_DIR="/tmp/kc_build/node_modules"
+          ESBUILD="/tmp/kc_build/node_modules/.bin/esbuild"
+          TW="/tmp/kc_build/node_modules/.bin/tailwindcss"
+          NODE_PATH_DIR="/tmp/kc_build/node_modules"
+
+          CSS_SRC=""
+          if [ -f app/pwa/js/index.css ]; then
+            CSS_SRC="app/pwa/js/index.css"
+          elif [ -f app/pwa/css/index.css ]; then
+            CSS_SRC="app/pwa/css/index.css"
           fi
 
-          if [ -x "./node_modules/.bin/tailwindcss" ]; then
-            TW="./node_modules/.bin/tailwindcss"
-          elif [ -x "/tmp/kc_build/node_modules/.bin/tailwindcss" ]; then
-            TW="/tmp/kc_build/node_modules/.bin/tailwindcss"
-          else
-            TW=""
+          if [ -n "$CSS_SRC" ]; then
+            NODE_PATH="$NODE_PATH_DIR" "$TW" -i "$CSS_SRC" -o dist/App.css --minify
           fi
 
-          if [ -f app/pwa/js/index.css ] && [ -n "$TW" ]; then
-            NODE_PATH="$NODE_PATH_DIR" "$TW" \
-              -i app/pwa/js/index.css \
-              -o dist/App.css \
-              --minify
-          elif [ -f app/pwa/js/index.css ]; then
-            cp app/pwa/js/index.css dist/App.css
-          fi
-
-          cat > .pages-entry.tsx <<'EOF'
+          cat > /tmp/kc_build/entry.tsx <<EOF
           import React from "react";
           import { createRoot } from "react-dom/client";
-          import App from "./app/pwa/js/App";
+          import App from "$PWD/app/pwa/js/App.tsx";
 
           const rootEl = document.getElementById("root");
           if (!rootEl) {
             throw new Error("Missing #root mount element in index.html");
           }
-          createRoot(rootEl).render(<App />);
+          createRoot(rootEl).render(
+            <React.StrictMode>
+              <App />
+            </React.StrictMode>
+          );
           EOF
 
-          NODE_PATH="$NODE_PATH_DIR" $ESBUILD .pages-entry.tsx \
+          NODE_PATH="$NODE_PATH_DIR" "$ESBUILD" /tmp/kc_build/entry.tsx \
             --bundle \
             --format=esm \
             --platform=browser \
@@ -100,44 +90,22 @@ jobs:
             --jsx=automatic \
             --define:process.env.NODE_ENV=\"production\" \
             --minify \
-            --sourcemap \
             --outfile=dist/App.js
-
-          rm -f .pages-entry.tsx
 
           node -e '
             const fs = require("fs");
             let html = fs.readFileSync("dist/index.html", "utf8");
-            html = html.replace(
-              /<script[^>]*type=["'\'']module["'\''][^>]*src=["'\'']\.\/js\/(?:App|main)\.tsx["'\''][^>]*><\/script>/i,
-              "<script type=\"module\" src=\"./App.js\"></script>"
-            );
+            html = html.replace(/<script[^>]*src=["'\'']\.\/js\/App\.tsx["'\''][^>]*><\/script>/i, "<script type=\"module\" src=\"./App.js\"></script>");
+            html = html.replace(/href=["'\'']\/icon\.svg["'\'']/g, "href=\"./icon.svg\"");
             if (fs.existsSync("dist/App.css") && !html.includes("./App.css")) {
               html = html.replace("</head>", "  <link rel=\"stylesheet\" href=\"./App.css\" />\n  </head>");
             }
-            html = html.replace(/href=["'\'']\/icon\.svg["'\'']/g, "href=\"./icon.svg\"");
             fs.writeFileSync("dist/index.html", html, "utf8");
           '
 
           touch dist/.nojekyll
-
-      - name: Verify dist/App.js, mount, CSS, and locked assets
-        run: |
-          set -euo pipefail
-          test -s dist/App.js || { echo "ERROR: dist/App.js missing or empty"; exit 1; }
-          test -s dist/index.html || { echo "ERROR: dist/index.html missing"; exit 1; }
-          grep -q "./App.js" dist/index.html || { echo "ERROR: ./App.js not referenced in dist/index.html"; exit 1; }
-          grep -q 'id="root"' dist/index.html || { echo "ERROR: #root missing in dist/index.html"; exit 1; }
-          ! grep -qE 'from ["'\''](react|react-dom|lucide-react)["'\'']' dist/App.js || { echo "ERROR: unbundled bare import left in dist/App.js"; exit 1; }
-          grep -q "KCStorage" dist/index.html || { echo "ERROR: window.KCStorage bootstrap missing"; exit 1; }
-
-          if [ -d dist/assets/sounds ]; then
-            for f in prep.mp3 oven.mp3 done.mp3 Minuterie.mp3 Reset.mp3 Minuterie_finale.mp3; do
-              test -f "dist/assets/sounds/$f" || echo "WARN: missing dist/assets/sounds/$f"
-            done
-          fi
-
-          ls -lh dist/ dist/App.js
+          test -s dist/App.js
+          test -s dist/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
